@@ -32,7 +32,7 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
   @override
   void initState() {
     super.initState();
-    manualAccessController.loadUserProfile();
+   // manualAccessController.loadUserProfile();
     manualAccessController.getTodayDate(context);
   }
 
@@ -40,7 +40,10 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
   Widget build(BuildContext buildContext) {
     final double topPadding = MediaQuery.of(buildContext).padding.top;
 
-    return Padding(
+    return GestureDetector(
+        onTap: () {
+      FocusScope.of(context).requestFocus(FocusNode());},
+    child:Padding(
       padding: EdgeInsets.only(top: topPadding, bottom: 15.0),
       child: Column(
         children: [
@@ -50,13 +53,13 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Obx(() {
+                  /*Obx(() {
                     return profileWidget(
                       manualAccessController.userName.value,
                       manualAccessController.userRole.value,
                       manualAccessController.userImage.value,
                     );
-                  }),
+                  }),*/
                   requestWidget(),
                 ],
               ),
@@ -92,6 +95,7 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                     padding: EdgeInsets.only(left: 15.0, right: 15.0),
                     child: customButton(
                       onButtonPress: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
                         manualAccessController.forgotAccessCardMissingEntry(context,);
                       },
                       buttonText: "Submit Request",
@@ -101,7 +105,7 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
           }),
         ],
       ),
-    );
+    ));
   }
 
   Widget profileWidget(String name, String role, String image) {
@@ -128,7 +132,7 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  "Welcome back,\n$name",
+                  name,
                   style: AppTextStyles().textStyle14BlackBold,
                 ),
                 Text(role, style: AppTextStyles().textStyle12Black),
@@ -144,19 +148,16 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
     return Obx(() {
       if (manualAccessController.isLoading.value) {
         return Center(
-          child: CircularProgressIndicator(color: AppColors().blueColor),
+          child: Padding(
+              padding: EdgeInsets.all(20.0),
+              child: CircularProgressIndicator(color: AppColors().blueColor)),
         );
       }
 
       final records = manualAccessController.accessData;
 
-      if (records.isEmpty) {
-        return Center(
-          child: Text(
-            "No data found!",
-            style: AppTextStyles().textStyle14Black,
-          ),
-        );
+      if (records.length>1) {
+        return SizedBox();
       }
       return Padding(
         padding: EdgeInsets.all(15.0),
@@ -229,10 +230,12 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                 ),
             ):
             GestureDetector(
-              onTap: () => manualAccessController.pickTime(true, context),
+              onTap: (){   FocusScope.of(context).requestFocus(FocusNode());
+              manualAccessController.pickTime(true, context);},
               child: Container(
-                decoration: boxDecoration(
-                  color: Colors.grey.shade100,
+                decoration: boxDecorationBorder(
+                  color: AppColors().bgWhiteColor,
+                  borderColor: Colors.grey.shade300,
                   radius: 10.0,
                 ),
                 padding: EdgeInsets.all(15.0),
@@ -262,9 +265,15 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                 ),
               ),
             ),
-            SizedBox(height: 15.0),
-            titleText("Exit Time"),
             SizedBox(height: 10.0),
+            manualAccessController.isEntryTimeFromAPI.value==false?
+            SizedBox():
+            titleText("Exit Time"),
+            manualAccessController.isEntryTimeFromAPI.value==false?
+            SizedBox():
+            SizedBox(height: 10.0),
+            manualAccessController.isEntryTimeFromAPI.value==false?
+                SizedBox():
             manualAccessController.isExitTimeFromAPI.value?
            Container(
                 decoration: boxDecoration(
@@ -299,10 +308,13 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                 ),
             ):
             GestureDetector(
-              onTap: () => manualAccessController.pickTime(false, context),
+              onTap: () {
+                  FocusScope.of(context).requestFocus(FocusNode());
+                  manualAccessController.pickTime(false, context);},
               child: Container(
-                decoration: boxDecoration(
-                  color: Colors.grey.shade100,
+                decoration: boxDecorationBorder(
+                  color: AppColors().bgWhiteColor,
+                  borderColor: Colors.grey.shade300,
                   radius: 10.0,
                 ),
                 padding: EdgeInsets.all(15.0),
@@ -332,8 +344,7 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
             ),
             SizedBox(height: 15.0),
             Obx(() {
-              return manualAccessController.isReasonVisible.value
-                  ? Column(
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -342,9 +353,9 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                         customTextField(
                           controller: manualAccessController.reasonController,
                           isIconVisible: false,
-                          isEnable: true,
+                          isEnable: manualAccessController.isReasonEnable.value,
                           maxLine: 4,
-                          maxLength: 200,
+                          maxLength: 250,
                           hintText: "",
                           onChanged: (val) {
                             manualAccessController.reasonText.value = val;
@@ -357,8 +368,7 @@ class _ManualAccessScreenState extends State<ManualAccessScreen> {
                           icon: Icons.email_outlined,
                         ),
                       ],
-                    )
-                  : SizedBox();
+                    );
             }),
           ],
         ),

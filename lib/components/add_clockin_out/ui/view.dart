@@ -16,12 +16,15 @@ class AddMissingScreen extends StatefulWidget {
     required this.date,
     required this.missingType,
     required this.idClock,
+    required this.outTime,
+    required this.inTime,
     Key? key,
   }) : super(key: key);
   String date;
   String missingType;
   String idClock;
-
+  String outTime;
+  String inTime;
   @override
   State<AddMissingScreen> createState() => _AddMissingScreenState();
 }
@@ -74,7 +77,7 @@ class _AddMissingScreenState extends State<AddMissingScreen> {
             ),
             SizedBox(height: 5.0),
             GestureDetector(
-              onTap: () => addClockInOutController.pickTime(context),
+              onTap: () => addClockInOutController.pickTime(widget.outTime,widget.inTime,widget.missingType,context),
               child: Container(
                 decoration: boxDecoration(
                   color: Colors.grey.shade100,
@@ -176,7 +179,7 @@ class _AddMissingScreenState extends State<AddMissingScreen> {
                         )
                       : GestureDetector(
                           onTap: () {
-                            print('widget.date ${widget.date}');
+                            //print('widget.date ${widget.date}');
                             FocusScope.of(context).requestFocus(FocusNode());
                             addClockInOutController.addMissingTimeAPI(
                               idClock: widget.idClock,

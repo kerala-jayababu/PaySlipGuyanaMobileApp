@@ -58,6 +58,7 @@ class LeaveReportRepository {
       String reason,
       String leaveApplicationID,
       ) async {
+
     final body = {
       "idLeaveApplication": leaveApplicationID,
       "cancelReason": reason

@@ -1,7 +1,7 @@
 class ManualAccessModel {
   bool? success;
   String? message;
-  List<AccessData>? data;
+  List<ManualData>? data;
 
   ManualAccessModel({this.success, this.message, this.data});
 
@@ -9,9 +9,9 @@ class ManualAccessModel {
     success = json['success'];
     message = json['message'];
     if (json['data'] != null) {
-      data = <AccessData>[];
+      data = <ManualData>[];
       json['data'].forEach((v) {
-        data!.add(new AccessData.fromJson(v));
+        data!.add(new ManualData.fromJson(v));
       });
     }
   }
@@ -27,14 +27,14 @@ class ManualAccessModel {
   }
 }
 
-class AccessData {
+class ManualData {
   int? orderNumber;
   String? clockDate;
   List<ClockDetails>? clockDetails;
 
-  AccessData({this.orderNumber, this.clockDate, this.clockDetails});
+  ManualData({this.orderNumber, this.clockDate, this.clockDetails});
 
-  AccessData.fromJson(Map<String, dynamic> json) {
+  ManualData.fromJson(Map<String, dynamic> json) {
     orderNumber = json['orderNumber'];
     clockDate = json['clockDate'];
     if (json['clockDetails'] != null) {
@@ -64,6 +64,7 @@ class ClockDetails {
   int? totalInminutes;
   String? totalInHoursText;
   String? statusDetails;
+  String? remarks;
 
   ClockDetails(
       {this.idClockDetails,
@@ -72,16 +73,18 @@ class ClockDetails {
         this.totalINHours,
         this.totalInminutes,
         this.totalInHoursText,
-        this.statusDetails});
+        this.statusDetails,
+        this.remarks});
 
   ClockDetails.fromJson(Map<String, dynamic> json) {
-    idClockDetails = json['idClockDetails']??0;
-    inTime = json['inTime']??"";
-    outTime = json['outTime']??"";
-    totalINHours = json['totalINHours']??0.0;
-    totalInminutes = json['totalInminutes']??0;
-    totalInHoursText = json['totalInHoursText']??"";
-    statusDetails = json['statusDetails']??"";
+    idClockDetails = json['idClockDetails'] ??0;
+    inTime = json['inTime'] ??"";
+    outTime = json['outTime'] ??"";
+    totalINHours = json['totalINHours'] ??0.0;
+    totalInminutes = json['totalInminutes'] ??0;
+    totalInHoursText = json['totalInHoursText'] ??"";
+    statusDetails = json['statusDetails'] ??"";
+    remarks = json['remarks'] ??"";
   }
 
   Map<String, dynamic> toJson() {
@@ -93,6 +96,7 @@ class ClockDetails {
     data['totalInminutes'] = this.totalInminutes;
     data['totalInHoursText'] = this.totalInHoursText;
     data['statusDetails'] = this.statusDetails;
+    data['remarks'] = this.remarks;
     return data;
   }
 }

@@ -18,7 +18,6 @@ class LeaveRepository {
       },
     );
   }
-
   Future<ApiResult<EmployeeLeaveModel>> fetchEmployeeLeaveListData(
       String employeeID,
       String idYear,
@@ -63,7 +62,7 @@ class LeaveRepository {
     required File? file,
   }) async {
     final formData = FormData.fromMap({
-      "HalfDayType": halfDayType, // 01-20-2020
+      "HalfDayType": halfDayType,
       "Reason": reason, // 09:00
       "FromDate": fromDate, // 01-20-2020
       "ToDate": toDate, // 10:30

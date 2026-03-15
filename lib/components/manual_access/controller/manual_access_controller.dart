@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:payslipguyana/components/manual_access/data/models/manual_access_model.dart';
 import 'package:payslipguyana/components/manual_access/data/repositories/manual_access_repository.dart';
 import 'package:payslipguyana/routes/routes.dart';
+import 'package:payslipguyana/utils/alert_dialog.dart';
 import 'package:payslipguyana/utils/format_date.dart';
 import 'package:payslipguyana/utils/shared_preference_manager.dart';
 import 'package:payslipguyana/utils/show_snackbar.dart';
@@ -29,11 +30,11 @@ class ManualAccessController extends GetxController {
   RxString todayDate = "".obs;
   RxBool isSubmitEnabled = false.obs;
   RxBool isSubmitDisable = false.obs;
-  RxBool isReasonVisible = true.obs;
+  RxBool isReasonEnable = true.obs;
   RxBool isEntryTimeFromAPI = false.obs;
   RxBool isExitTimeFromAPI = false.obs;
   DateTime? selectedTodayDate;
-  RxList<AccessData> accessData = <AccessData>[].obs;
+  RxList<ManualData> accessData = <ManualData>[].obs;
   var isLoading = false.obs;
   var isSubmitLoading = false.obs;
   RxInt idClockDetails=0.obs;
@@ -87,7 +88,7 @@ class ManualAccessController extends GetxController {
     todayDate.value = "";
     isSubmitEnabled.value = false;
     isSubmitDisable.value = false;
-    isReasonVisible.value = true;
+    isReasonEnable.value = true;
     selectedTodayDate = null;
     accessData.value = [];
     idClockDetails.value=0;
@@ -105,7 +106,7 @@ class ManualAccessController extends GetxController {
       builder: (context, child) {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
-            alwaysUse24HourFormat: false, // 12-hour
+            alwaysUse24HourFormat: false,
           ),
           child: child!,
         );
@@ -113,26 +114,56 @@ class ManualAccessController extends GetxController {
     );
 
     if (picked != null) {
-      if (isFrom) {
-        selectedEntryTime = picked;
-      } else {
-        selectedExitTime = picked;
-      }
-      // 👇 FORCE AM/PM using DateFormat
       final now = DateTime.now();
-      final dateTime = DateTime(
+
+      final pickedDateTime = DateTime(
         now.year,
         now.month,
         now.day,
         picked.hour,
         picked.minute,
       );
+
+// ENTRY TIME
       if (isFrom) {
-        selectedEntryTimeText.value = DateFormat('hh:mm a').format(dateTime);
+        selectedEntryTime = picked;
+        selectedEntryTimeText.value = DateFormat('hh:mm a').format(pickedDateTime);
+
         entryType.value = "IN";
         isEntryTimeFromAPI.value = false;
       } else {
-        selectedExitTimeText.value = DateFormat('hh:mm a').format(dateTime);
+        if (selectedEntryTime != null) {
+
+          //print("selectedEntryTime: ${selectedEntryTime!.hour}");
+
+          int entryMinutes =
+              selectedEntryTime!.hour * 60 + selectedEntryTime!.minute;
+
+          int exitMinutes =
+              picked.hour * 60 + picked.minute;
+
+          //print("Entry Minutes: $entryMinutes");
+          //print("Exit Minutes: $exitMinutes");
+
+          if (exitMinutes <= entryMinutes) {
+            showSnackBar(
+              bgColor: Colors.red,
+              message: "EXIT time cannot be earlier than ENTRY time",
+              context: context,
+            );
+            return;
+          }
+        }
+
+        selectedExitTime = picked;
+        selectedExitTimeText.value =
+            DateFormat('hh:mm a').format(DateTime(
+              now.year,
+              now.month,
+              now.day,
+              picked.hour,
+              picked.minute,
+            ));
         entryType.value = "OUT";
         isExitTimeFromAPI.value = false;
       }
@@ -153,43 +184,63 @@ class ManualAccessController extends GetxController {
         accessData.assignAll(result.data?.data ?? []);
         //print("@@@@@@@@@#########");
         //print("accessData length ${accessData.length}");
-        if (accessData.isNotEmpty) {
-          if (accessData[0].clockDetails!.isNotEmpty) {
-          final details = accessData[0].clockDetails!.first;
-          idClockDetails.value = details.idClockDetails!;
+        if (accessData.length>1) {
+          ShowAlert.alert.showAlertDialog(
+            titleText: "Alert!",
+            context: context,
+            buttonText: "Ok",
+            msg:
+            "Manual access is not allowed",
+            onClick: () async {
+              context.go("/$routeDashboard");
+            },
+          );
+        }else if (accessData.isNotEmpty) {
+          final details = accessData[0];
+          if(details.clockDetails!.isNotEmpty){
+            idClockDetails.value = details.clockDetails![0].idClockDetails!;
 
-          if (details.inTime!.isNotEmpty && details.outTime!.isNotEmpty) {
-            // selectedEntryTime;
-            //selectedExitTime;
-            selectedEntryTimeText.value = details.inTime!;
-            selectedExitTimeText.value = details.outTime!;
-            isEntryTimeFromAPI.value = true;
-            isExitTimeFromAPI.value = true;
-            //print("###InTime### ${details.inTime!}");
-            TimeOfDay _inTime = convertStringToTimeOfDay(details.inTime!);
-            TimeOfDay _outTime = convertStringToTimeOfDay(details.outTime!);
-            selectedEntryTime = _inTime;
-            selectedExitTime = _outTime;
+            if (details.clockDetails![0].inTime!.isNotEmpty && details.clockDetails![0].outTime!.isNotEmpty) {
+              // selectedEntryTime;
+              //selectedExitTime;
+              selectedEntryTimeText.value = details.clockDetails![0].inTime!;
+              selectedExitTimeText.value = details.clockDetails![0].outTime!;
+              isEntryTimeFromAPI.value = true;
+              isExitTimeFromAPI.value = true;
+              //print("###InTime### ${details.inTime!}");
+              TimeOfDay _inTime = convertUtcToTimeOfDay(details.clockDetails![0].inTime!);
+              //print("_inTime ${_inTime.hour}");
+              TimeOfDay _outTime = convertUtcToTimeOfDay(details.clockDetails![0].outTime!);
+              selectedEntryTime = _inTime;
+              selectedExitTime = _outTime;
 
-            isSubmitDisable.value = true;
-            isReasonVisible.value = false;
-          } else if (details.inTime!.isNotEmpty) {
-            selectedEntryTimeText.value = details.inTime!;
-            isEntryTimeFromAPI.value = true;
-            TimeOfDay _inTime = convertStringToTimeOfDay(details.inTime!);
-            selectedEntryTime = _inTime;
-            entryType.value = "IN";
-            //print("@@@@@@@#########${entryType.value}");
-            //print("@@@@@@@######### ${selectedEntryTimeText.value}");
-            //print("@@@@@@@######### ${selectedEntryTime}");
-          } else if (details.outTime!.isNotEmpty) {
-            selectedExitTimeText.value = details.outTime!;
-            isExitTimeFromAPI.value = true;
-            TimeOfDay _outTime = convertStringToTimeOfDay(details.outTime!);
-            selectedExitTime = _outTime;
-            entryType.value = "OUT";
+              isSubmitDisable.value = true;
+              isReasonEnable.value = false;
+              reasonText.value = details.clockDetails![0].remarks!;
+              reasonController.text= details.clockDetails![0].remarks!;
+            } else if (details.clockDetails![0].inTime!.isNotEmpty) {
+              selectedEntryTimeText.value = details.clockDetails![0].inTime!;
+              isEntryTimeFromAPI.value = true;
+              TimeOfDay _inTime = convertUtcToTimeOfDay(details.clockDetails![0].inTime!);
+              selectedEntryTime = _inTime;
+              entryType.value = "IN";
+              reasonText.value = details.clockDetails![0].remarks!;
+              reasonController.text= details.clockDetails![0].remarks!;
+              isReasonEnable.value = true;
+              //print("@@@@@@@#########${entryType.value}");
+              //print("@@@@@@@######### ${selectedEntryTimeText.value}");
+              //print("@@@@@@@######### ${selectedEntryTime}");
+            } else if (details.clockDetails![0].outTime!.isNotEmpty) {
+              selectedExitTimeText.value = details.clockDetails![0].outTime!;
+              isExitTimeFromAPI.value = true;
+              TimeOfDay _outTime = convertUtcToTimeOfDay(details.clockDetails![0].outTime!);
+              selectedExitTime = _outTime;
+              entryType.value = "OUT";
+              isReasonEnable.value = true;
+            }
           }
-        }}
+
+        }
       } else {
         accessData.clear();
         showSnackBar(
@@ -231,7 +282,7 @@ class ManualAccessController extends GetxController {
             if (result.isSuccess && result.data != null) {
               showSnackBar(
                 bgColor: Colors.green,
-                message: result.msg,
+                message: result.data!,
                 context: context,
               );
               context.go("/$routeDashboard");

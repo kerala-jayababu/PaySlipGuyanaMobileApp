@@ -86,9 +86,11 @@ class AddLeavePassageController extends GetxController {
       });
       idSalaryMonth.value = firstMonthOfYear.idSalaryMonth!.toString();
       salaryMonthText.value = firstMonthOfYear.monthName!;
+      idFinancialYear.value=firstMonthOfYear.idWorkYEar!.toString();
     } catch (e) {
       idSalaryMonth.value = "";
       salaryMonthText.value = "";
+      idFinancialYear.value="";
     }
   }
 
@@ -103,11 +105,12 @@ class AddLeavePassageController extends GetxController {
       });
 
       idSalaryMonth.value = currentMonthData.idSalaryMonth!.toString();
-
       salaryMonthText.value = currentMonthData.monthName!;
+      idFinancialYear.value=currentMonthData.idWorkYEar!.toString();
     } catch (e) {
       idSalaryMonth.value = "";
       salaryMonthText.value = "";
+      idFinancialYear.value== "";
     }
   }
 
@@ -172,14 +175,15 @@ class AddLeavePassageController extends GetxController {
     }*/
   }
 
-  void splitMonthYear(String? text) {
+  void splitMonthYear(String? text,String financialYearID) {
     if (text == null || !text.contains(',')) {
       salaryMonthText.value = '';
       idFinancialYear.value = '';
     }
     final parts = text!.split(',');
+    //print("text $text");
     salaryMonthText.value = parts[0].trim();
-    idFinancialYear.value = parts[1].trim();
+    idFinancialYear.value = financialYearID;
   }
 
   void saveLeavePassage(BuildContext context) async {

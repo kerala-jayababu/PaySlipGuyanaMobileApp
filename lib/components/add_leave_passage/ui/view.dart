@@ -48,14 +48,14 @@ class _AddLeavePassageScreenState extends State<AddLeavePassageScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               SizedBox(height: 15.0),
-              Obx(() {
+             /* Obx(() {
                 return profileWidget(
                   leavePassageController.userName.value,
                   leavePassageController.userRole.value,
                   leavePassageController.userImage.value,
                 );
               }),
-              SizedBox(height: 20.0),
+              SizedBox(height: 20.0),*/
               Text(
                "Salary Month",
                 style: AppTextStyles().textStyle14Black,
@@ -117,6 +117,7 @@ class _AddLeavePassageScreenState extends State<AddLeavePassageScreen> {
                       .toList(),
 
                   onChanged: (value) {
+FocusScope.of(context).requestFocus(FocusNode());
                     if (value == null) return;
 
                     leavePassageController.idSalaryMonth.value = value;
@@ -128,7 +129,7 @@ class _AddLeavePassageScreenState extends State<AddLeavePassageScreen> {
 
                     // 🔥 SPLIT MONTH & YEAR
                     leavePassageController.splitMonthYear(
-                      selected.monthName,
+                      selected.monthName,  selected.idWorkYEar.toString(),
                     );
                   },
                     ));

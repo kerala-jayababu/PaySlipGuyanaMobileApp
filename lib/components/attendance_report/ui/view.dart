@@ -145,9 +145,61 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreenView> {
                               ],
                             ),
                           ),
-                        )
+                        ): record.regularDayType== "PUBLICHOLIDAY" || record.regularDayType== "HOLIDAY"?
+                  Container(
+                    decoration: boxDecoration(
+                      color: Colors.red,
+                      radius: 10.0,
+                    ),
+                    padding: EdgeInsets.only(left: 5.0),
+                    margin: EdgeInsets.only(bottom: 15.0),
+                    child: Container(
+                      decoration: boxDecorationBorder(
+                        borderColor: Colors.black12,
+                        color: Colors.white,
+                        radius: 10.0,
+                      ),
+                      padding: EdgeInsets.all(15.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                formatAttendanceDate(
+                                  record.attendanceDate!,
+                                  true,
+                                ),
+                                style:
+                                AppTextStyles().textStyle12BlackBold,
+                              ),
+                              SizedBox(width: 5.0),
+                              Text(
+                                formatAttendanceDate(
+                                  record.attendanceDate!,
+                                  false,
+                                ),
+                                style: AppTextStyles().textStyle12Black,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10.0),
+                          Text(
+                            capitalizeFirst(
+                              record.regularDayType ?? "",
+                            ),
+                            style: AppTextStyles().textStyle12Red,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
                       : GestureDetector(
                           onTap: () {
+                            FocusScope.of(context).requestFocus(FocusNode());
                             if (record.statusDetails!.contains(
                                   "Unauthorized",
                                 ) ||
@@ -415,6 +467,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreenView> {
                   builder: (controller) {
                     return InkWell(
                       onTap: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
                         controller.pickFromDate(context);
                       },
                       child: customTextField(
@@ -454,6 +507,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreenView> {
                   builder: (controller) {
                     return InkWell(
                       onTap: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
                         controller.pickToDate(context);
                       },
                       child: customTextField(

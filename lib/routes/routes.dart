@@ -188,9 +188,11 @@ final GoRouter appRoutes = GoRouter(
                     final missingType = state.uri.queryParameters["missingType"] ?? "";
                     final date = state.uri.queryParameters["date"] ?? "";
                     final idClock = state.uri.queryParameters["idClock"] ?? "";
+                    final outTime = state.uri.queryParameters["outTime"] ?? "";
+                    final inTime = state.uri.queryParameters["inTime"] ?? "";
                     return MaterialPage(
                       key: state.pageKey,
-                      child: AddMissingScreenView(missingType: missingType,date: date,idClock: idClock),
+                      child: AddMissingScreenView(missingType: missingType,date: date,idClock: idClock,outTime: outTime,inTime: inTime),
                     );
                   }
               ),

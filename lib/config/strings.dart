@@ -1,6 +1,6 @@
 class AppStrings {
   //Strings
-  static const projectName = "Payslip Guyana";
+  static const projectName = "GIA Connect";
   //Login
   static const  signIn= "Sign In";
   //Home
@@ -36,8 +36,8 @@ class AppStrings {
   //Clock In & Out details
   static const  checkInOutDetail= "Clock In & Out details";
   static const  addMissingDetails= "Add Missing Details";
-  static const  addMissingDetail2= "Add the missing details for the selected records";
-  static const  editMissingDetail= "Edit the missing details for the selected records";
+  //static const  addMissingDetail2= "Add the missing details for the selected records";
+  //static const  editMissingDetail= "Edit the missing details for the selected records";
   //Overtime Transaction
   static const  overtimeTransaction= "Overtime Details";
   static const  overtimeTransaction2= "Submit a new overtime request";
@@ -52,7 +52,7 @@ class AppStrings {
   static const  paySlip= "Pay Slip";
   //Menu
   static const  home= "Home";
-  static const  notification= "Notification";
+  static const  notification= "Notifications";
   static const  profile= "Profile";
   //Resignation
   static const submitResignation= "Submit Resignation";

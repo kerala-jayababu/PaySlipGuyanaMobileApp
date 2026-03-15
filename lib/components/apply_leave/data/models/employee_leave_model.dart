@@ -3,12 +3,22 @@ class EmployeeLeaveModel {
   String? message;
   EmployeeLeaveData? data;
 
+  EmployeeLeaveModel({this.success, this.message, this.data});
+
   EmployeeLeaveModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message'];
-    data = json['data'] != null
-        ? EmployeeLeaveData.fromJson(json['data'])
-        : null;
+    data = json['data'] != null ? new EmployeeLeaveData.fromJson(json['data']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['success'] = this.success;
+    data['message'] = this.message;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    return data;
   }
 }
 
@@ -24,6 +34,7 @@ class EmployeeLeaveData {
   int? idYear;
   String? effectiveFrom;
   String? effectiveTo;
+  String? approvalStatus;
   List<Details>? details;
 
   EmployeeLeaveData(
@@ -38,20 +49,22 @@ class EmployeeLeaveData {
         this.idYear,
         this.effectiveFrom,
         this.effectiveTo,
+        this.approvalStatus,
         this.details});
 
   EmployeeLeaveData.fromJson(Map<String, dynamic> json) {
-    idEmployeeLeaveConfig = json['idEmployeeLeaveConfig'];
-    idEmployee = json['idEmployee'];
-    employeeName = json['employeeName'];
-    departmentName = json['departmentName'];
-    designationName = json['designationName'];
-    joingDate = json['joingDate'];
-    idLeaveTemplate = json['idLeaveTemplate'];
-    leaveTemplateName = json['leaveTemplateName'];
-    idYear = json['idYear'];
-    effectiveFrom = json['effectiveFrom'];
-    effectiveTo = json['effectiveTo'];
+    idEmployeeLeaveConfig = json['idEmployeeLeaveConfig']??0;
+    idEmployee = json['idEmployee']??0;
+    employeeName = json['employeeName']??"";
+    departmentName = json['departmentName']??"";
+    designationName = json['designationName']??"";
+    joingDate = json['joingDate']??"";
+    idLeaveTemplate = json['idLeaveTemplate']??0;
+    leaveTemplateName = json['leaveTemplateName']??"";
+    idYear = json['idYear']??0;
+    effectiveFrom = json['effectiveFrom']??"";
+    effectiveTo = json['effectiveTo']??"";
+    approvalStatus = json['approvalStatus']??"";
     if (json['details'] != null) {
       details = <Details>[];
       json['details'].forEach((v) {
@@ -73,6 +86,7 @@ class EmployeeLeaveData {
     data['idYear'] = this.idYear;
     data['effectiveFrom'] = this.effectiveFrom;
     data['effectiveTo'] = this.effectiveTo;
+    data['approvalStatus'] = this.approvalStatus;
     if (this.details != null) {
       data['details'] = this.details!.map((v) => v.toJson()).toList();
     }
@@ -87,14 +101,15 @@ class Details {
   int? idLeaveType;
   String? leaveTypeName;
   String? leaveCode;
-  int? allocatedDaysInYear;
-  int? carryForwardDays;
-  int? totalAllocatedDays;
-  int? usedLeaveDays;
-  int? balanceLeaveDays;
+  double? allocatedDaysInYear;
+  double? carryForwardDays;
+  double? totalAllocatedDays;
+  double? usedLeaveDays;
+  double? balanceLeaveDays;
   String? applicableGender;
   bool? isPaid;
   double? salaryDeductionPercent;
+  int? salaryDeductAfterDays;
   bool? allowHalfDay;
   bool? requiresApproval;
   int? requiredApprovalLevel;
@@ -123,6 +138,7 @@ class Details {
         this.applicableGender,
         this.isPaid,
         this.salaryDeductionPercent,
+        this.salaryDeductAfterDays,
         this.allowHalfDay,
         this.requiresApproval,
         this.requiredApprovalLevel,
@@ -137,32 +153,33 @@ class Details {
         this.backdateLimitDays});
 
   Details.fromJson(Map<String, dynamic> json) {
-    idEmployeeLeaveConfigDetail = json['idEmployeeLeaveConfigDetail'];
-    idEmployeeLeaveConfig = json['idEmployeeLeaveConfig'];
-    idLeaveTemplateDetail = json['idLeaveTemplateDetail'];
-    idLeaveType = json['idLeaveType'];
-    leaveTypeName = json['leaveTypeName'];
-    leaveCode = json['leaveCode'];
-    allocatedDaysInYear = json['allocatedDaysInYear'];
-    carryForwardDays = json['carryForwardDays'];
-    totalAllocatedDays = json['totalAllocatedDays'];
-    usedLeaveDays = json['usedLeaveDays'];
-    balanceLeaveDays = json['balanceLeaveDays'];
-    applicableGender = json['applicableGender'];
-    isPaid = json['isPaid'];
-    salaryDeductionPercent = json['salaryDeductionPercent'];
+    idEmployeeLeaveConfigDetail = json['idEmployeeLeaveConfigDetail']??0;
+    idEmployeeLeaveConfig = json['idEmployeeLeaveConfig']??0;
+    idLeaveTemplateDetail = json['idLeaveTemplateDetail']??0;
+    idLeaveType = json['idLeaveType']??0;
+    leaveTypeName = json['leaveTypeName']??"";
+    leaveCode = json['leaveCode']??"";
+    allocatedDaysInYear = json['allocatedDaysInYear']??0.0;
+    carryForwardDays = json['carryForwardDays']??0.0;
+    totalAllocatedDays = json['totalAllocatedDays']??0.0;
+    usedLeaveDays = json['usedLeaveDays']??0.0;
+    balanceLeaveDays = json['balanceLeaveDays']??0.0;
+    applicableGender = json['applicableGender']??"";
+    isPaid = json['isPaid']??false;
+    salaryDeductionPercent = json['salaryDeductionPercent']??0.0;
+    salaryDeductAfterDays = json['salaryDeductAfterDays']??0;
     allowHalfDay = json['allowHalfDay']??false;
-    requiresApproval = json['requiresApproval'];
-    requiredApprovalLevel = json['requiredApprovalLevel'];
-    requiresDocument = json['requiresDocument'];
-    documentRequiredAfterDays = json['documentRequiredAfterDays'];
-    isCarryForwardAllowed = json['isCarryForwardAllowed'];
-    maxCarryForwardDays = json['maxCarryForwardDays'];
-    includeHolidaysBetween = json['includeHolidaysBetween'];
-    maxLeavesPerYear = json['maxLeavesPerYear'];
-    maxLeavesPerMonth = json['maxLeavesPerMonth'];
-    allowBackdatedLeave = json['allowBackdatedLeave'];
-    backdateLimitDays = json['backdateLimitDays'];
+    requiresApproval = json['requiresApproval']??false;
+    requiredApprovalLevel = json['requiredApprovalLevel']??0;
+    requiresDocument = json['requiresDocument']??false;
+    documentRequiredAfterDays = json['documentRequiredAfterDays']??0;
+    isCarryForwardAllowed = json['isCarryForwardAllowed']??false;
+    maxCarryForwardDays = json['maxCarryForwardDays']??0;
+    includeHolidaysBetween = json['includeHolidaysBetween']??false;
+    maxLeavesPerYear = json['maxLeavesPerYear']??0;
+    maxLeavesPerMonth = json['maxLeavesPerMonth']??0;
+    allowBackdatedLeave = json['allowBackdatedLeave']??false;
+    backdateLimitDays = json['backdateLimitDays']??0;
   }
 
   Map<String, dynamic> toJson() {
@@ -181,6 +198,7 @@ class Details {
     data['applicableGender'] = this.applicableGender;
     data['isPaid'] = this.isPaid;
     data['salaryDeductionPercent'] = this.salaryDeductionPercent;
+    data['salaryDeductAfterDays'] = this.salaryDeductAfterDays;
     data['allowHalfDay'] = this.allowHalfDay;
     data['requiresApproval'] = this.requiresApproval;
     data['requiredApprovalLevel'] = this.requiredApprovalLevel;

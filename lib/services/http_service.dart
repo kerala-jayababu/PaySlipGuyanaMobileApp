@@ -38,7 +38,7 @@ class ApiHelper {
       InterceptorsWrapper(
         onRequest: (requestOptions, handler) {
           //debugPrint("REQUEST[${requestOptions.method}] => PATH: ${requestOptions.path}"
-              //"=> REQUEST VALUES: ${requestOptions.queryParameters} => HEADERS: ${requestOptions.headers}");
+            //  "=> REQUEST VALUES: ${requestOptions.queryParameters} => HEADERS: ${requestOptions.headers}");
           return handler.next(requestOptions);
         },
         onResponse: (response, handler) {
@@ -132,7 +132,7 @@ class ApiHelper {
         statusCode: err.code,
       );
     } catch (e, stack) {
-      if (kDebugMode) debugPrint('Unexpected error: $e\n$stack');
+     // if (kDebugMode) debugPrint('Unexpected error: $e\n$stack');
       return ApiResult.failure("Unexpected error: $e");
     }
   }
@@ -153,6 +153,8 @@ class ApiHelper {
       dataKeys: dataKeys,
     );
   }
+
+
 
 
   Future<ApiResult<T>> post<T>(

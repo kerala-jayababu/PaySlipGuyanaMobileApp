@@ -16,6 +16,7 @@ Widget customTextField(
         textCapitalization: TextCapitalization.sentences,
         textInputAction: textInputAction,
         maxLines: maxLine,
+    autovalidateMode: AutovalidateMode.onUserInteraction,
         maxLength: maxLength,
         textAlign: TextAlign.start,
         controller: controller,

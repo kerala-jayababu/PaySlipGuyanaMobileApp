@@ -3,7 +3,7 @@ class LeaveReportModel {
   int? idLeaveType;
   String? leaveTypeCode;
   String? leaveTypeName;
-  int? totalAllocated;
+  var totalAllocated;
   dynamic totalTaken;
   dynamic totalApproved;
   dynamic totalRejected;

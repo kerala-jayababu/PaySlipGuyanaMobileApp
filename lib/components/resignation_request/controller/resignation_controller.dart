@@ -34,16 +34,16 @@ class ResignationController extends GetxController {
   Rx<ProfileData?> profileDetail = Rx<ProfileData?>(null);
   RxBool isExitTypeLoading = false.obs;
 
-  RxList<ExitTypeModel> exitTypes = <ExitTypeModel>[].obs;
-  Rx<ExitTypeModel?> selectedExitType = Rx<ExitTypeModel?>(null);
+  RxList<ExitData> exitTypes = <ExitData>[].obs;
+  Rx<ExitData?> selectedExitType = Rx<ExitData?>(null);
 
 
 
   @override
   void onInit() {
     super.onInit();
-    _loadUserProfile();
-    fetchExitTypes();
+   // _loadUserProfile();
+    //fetchExitTypes();
   }
 
   Future<void> _loadUserProfile() async {
@@ -57,6 +57,26 @@ class ResignationController extends GetxController {
   void onClose() {
     reasonController.dispose();
     super.onClose();
+  }
+  void clearData(){
+    isSubmitting.value = false;
+    isSubmitEnabled.value = false;
+    isProfileLoading.value = false;
+    selectedDate=null;
+    selectedDateText.value = "";
+    dateText.value = "";
+    reasonController.text="";
+    dateController.text="";
+    reasonText.value = "";
+    selectedReasonTypeId.value = "";
+    selectedReasonTypeName.value = "";
+    userName.value = "";
+    userRole.value = "";
+    userImage.value = "";
+    profileDetail.value = null;
+    isExitTypeLoading.value = false;
+    exitTypes.value = [];
+    selectedExitType.value=null;
   }
   Future<void> pickDate(BuildContext context) async {
     final today = DateTime.now();
@@ -149,22 +169,25 @@ class ResignationController extends GetxController {
       final result = await resignationRepository.fetchExitTypes();
 
       if (result.isSuccess && result.data != null) {
-        // Optional: only active types
+
         exitTypes.assignAll(
-          result.data!.where((e) => e.isActive).toList(),
+          result.data!
+              .where((e) => e.isActive == true)
+              .toList(),
         );
 
-        // Auto-select first
         if (exitTypes.isNotEmpty) {
           selectedExitType.value = exitTypes.first;
         }
       }
+    } catch (e) {
+      //print("Error fetching exit types: $e");
     } finally {
       isExitTypeLoading(false);
     }
   }
 
   int? get selectedExitTypeId =>
-      selectedExitType.value?.idExitType;
+      selectedExitType.value?.idExitReason;
 
 }

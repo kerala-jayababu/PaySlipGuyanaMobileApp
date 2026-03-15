@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTextStyles {
-  final textStyle10Black54 = GoogleFonts.poppins(
+  final textStyle10Black54 = GoogleFonts.jost(
       color: Colors.black54,
       fontWeight: FontWeight.w400,
       fontSize: 10.0);
@@ -149,16 +149,8 @@ class AppTextStyles {
       fontWeight: FontWeight.w600,
       fontSize: 14.0);
 
-  final textStyleHint10 = GoogleFonts.poppins(
-      color: Colors.white54,
-      fontWeight: FontWeight.w500,
-      fontSize: 10.0);
-  final textStyleHint12 = GoogleFonts.poppins(
-      color: Colors.white54,
-      fontWeight: FontWeight.w500,
-      fontSize: 12.0);
   final textStyleHint14 = GoogleFonts.poppins(
-      color: Colors.white54,
+      color: Colors.black26,
       fontWeight: FontWeight.w500,
       fontSize: 14.0);
 

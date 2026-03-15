@@ -35,12 +35,12 @@ class ResignationRepository {
       data: body,
     );
   }
-  Future<ApiResult<List<ExitTypeModel>>> fetchExitTypes() async {
-    return await apiHelper.get<List<ExitTypeModel>>(
-      AppConstants.getExitTypesUrl,
+  Future<ApiResult<List<ExitData>>> fetchExitTypes() async {
+    return await apiHelper.get<List<ExitData>>(
+      AppConstants.getExitReasonsUrl,
       parse: (body) {
-        final List list = body['data'];
-        return list.map((e) => ExitTypeModel.fromJson(e)).toList();
+        final list = body['data'] as List? ?? [];
+        return list.map((e) => ExitData.fromJson(e)).toList();
       },
     );
   }

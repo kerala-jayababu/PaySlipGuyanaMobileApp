@@ -16,6 +16,7 @@ class AppImages{
  static const menuPayslipsImage = "assets/menu/payslips.png";
  static const menuSalaryReportImage = "assets/menu/salary_report.png";
  static const resignationImage = "assets/menu/resignation.png";
+ static const manualEntryImage = "assets/menu/manual_entry.png";
  ////
  static const bankAccountImage = "assets/profile/bank_accounts.jpg";
  static const bankAccountImage2 = "assets/profile/bank_account2.png";

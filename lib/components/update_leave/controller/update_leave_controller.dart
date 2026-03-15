@@ -100,22 +100,39 @@ class UpdateLeaveController extends GetxController {
   }
 
   void clearLeaveData() {
-    totalLeaveDays = 0.0.obs;
-    totalLeaveDaysBackup = "".obs;
+    workYears.value = [];
+    yearOptions.value = [];
+    selectedWorkYearId.value = 0;
+    selectedWorkYearText.value = "";
+    selectedYear.value = DateTime.now().year;
+    isLoading.value = false;
+    isYearLoading.value = false;
+    isCalculating.value = false;
+    requiresDocument.value = false;
+    documentRequiredAfterDays.value = 0.0;
+    isSubmitting.value = false;
+    isSubmitEnabled.value = false;
+    totalLeaveDays.value = 0.0;
+    totalLeaveDaysBackup.value = "";
+    selectedFromDate=null;
+    selectedToDate=null;
+    selectedFromDateText.value = "";
+    selectedToDateText.value = "";
+    reasonController.text = "";
+    reasonText.value = "";
+    leaveTypeList.value=[];
+    selectedLeaveType.value=null;
+    selectedLeaveTypeId.value = "";
+    selectedLeaveTypeName.value = "";
+    isHalfDay.value = false;
+    selectedHalfDayType.value = "F";
     totalAllocatedDays.value = "";
     usedLeaveDays.value = "";
     balanceLeaveDays.value = "";
     IncludeHoliday.value = false;
-    selectedLeaveType.value = null;
-    requiresDocument.value = false;
-    selectedLeaveTypeId.value = "";
-    selectedLeaveTypeName.value = "";
-    selectedFromDate = null;
-    selectedToDate = null;
-    selectedFromDateText.value = "";
-    selectedToDateText.value = "";
-    selectedFile.value = null;
+    selectedFile.value=null;
     fileName.value = "";
+    isPicking.value = false;
     evaluateSubmitButton();
     update();
   }
@@ -171,8 +188,7 @@ class UpdateLeaveController extends GetxController {
 
     evaluateSubmitButton();
 
-    if (selectedFromDateText.value.isNotEmpty &&
-        selectedToDateText.value.isNotEmpty) {
+    if (selectedFromDateText.value.isNotEmpty && selectedToDateText.value.isNotEmpty) {
       fetchLeaveDays();
     }
 
@@ -251,7 +267,7 @@ class UpdateLeaveController extends GetxController {
       //print("@@#@selectedFromDate@@@@@ ${formatDateToString(selectedFromDate)}");
         reasonController.text = leaveApplicationsModel.reason!;
         selectedLeaveTypeId.value = leaveApplicationsModel.idLeaveType.toString();
-        isHalfDay.value = false;
+        //isHalfDay.value = false;
         setLeaveData();
         //updateLeaveController.fetchLeaveDays();
     });
@@ -309,6 +325,13 @@ class UpdateLeaveController extends GetxController {
   Future<void> fetchWorkYears(LeaveApplicationsEmployeeModel leaveApplicationsModel) async {
     try {
       isYearLoading(true);
+      totalLeaveDays.value=leaveApplicationsModel.totalLeaveDays!;
+      if(leaveApplicationsModel.totalLeaveDays==0.5){
+        isHalfDay.value = true;
+        selectedHalfDayType.value = leaveApplicationsModel.halfDayType!;
+      }else{
+        isHalfDay.value = false;
+      }
 
       final result = await applyLeaveRepository.fetchAllWorkYearsListData();
 
@@ -470,7 +493,7 @@ class UpdateLeaveController extends GetxController {
   Future<void> fetchLeaveDays() async {
     try {
       isCalculating(true);
-      isHalfDay = false.obs;
+     // isHalfDay = false.obs;
       final result = await applyLeaveRepository.calculateLeaveDays(
         IncludeHoliday: IncludeHoliday.value,
         fromDate: formatApiDate(selectedFromDate!),

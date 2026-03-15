@@ -88,7 +88,7 @@ class HomeScreenViewState extends State<HomeScreenView> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
-                "Welcome back,\n$name",
+                name,
                 style: AppTextStyles().textStyle14BlackBold,
               ),
               Text(role, style: AppTextStyles().textStyle12Black),
@@ -167,7 +167,7 @@ class HomeScreenViewState extends State<HomeScreenView> {
                         AppStrings.manualAccess,
                         AppStrings.entryAccessCard,
                         Colors.pink,
-                        AppImages.menuOvertimeTransactionsImage,
+                        AppImages.manualEntryImage,
                         context,
                       ),
                     ),

@@ -405,7 +405,7 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                           child: Obx(() {
                             return GestureDetector(
                               onTap: () {
-                                FocusScope.of(context).unfocus();
+FocusScope.of(context).requestFocus(FocusNode());
 
                                 if (leaveController.yearOptions.isEmpty) {
                                   showSnackBar(
@@ -520,6 +520,7 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                                   value: leaveController.isHalfDay.value,
                                   activeColor: Colors.blue,
                                   onChanged: (value) {
+FocusScope.of(context).requestFocus(FocusNode());
                                     leaveController.isHalfDay.value =
                                         value ?? false;
                                     if (value!) {
@@ -776,21 +777,11 @@ class _ApplyLeaveScreenState extends State<ApplyLeaveScreen> {
                               leaveController.isSubmitEnabled.value &&
                                   !leaveController.isSubmitting.value
                               ? () {
-                                  print(
-                                    "11111 ${leaveController.selectedFile.value}",
-                                  );
-                                  print(
-                                    "22222 ${leaveController.requiresDocument.value}",
-                                  );
-                                  print(
-                                    "33333 ${leaveController.documentRequiredAfterDays.value}",
-                                  );
-                                  print(
-                                    "444444 ${leaveController.totalLeaveDays.value}",
-                                  );
-                                  print(
-                                    "555555 ${leaveController.documentRequiredAfterDays.value < leaveController.totalLeaveDays.value}",
-                                  );
+                                  //print("11111 ${leaveController.selectedFile.value}");
+                                  //print("22222 ${leaveController.requiresDocument.value}");
+                                  //print("33333 ${leaveController.documentRequiredAfterDays.value}");
+                                  //print("444444 ${leaveController.totalLeaveDays.value}");
+                                  //print("555555 ${leaveController.documentRequiredAfterDays.value < leaveController.totalLeaveDays.value}");
 
                                   FocusScope.of(
                                     context,

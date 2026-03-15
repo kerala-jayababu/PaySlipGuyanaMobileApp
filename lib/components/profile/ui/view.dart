@@ -388,15 +388,15 @@ class ProfileDetailScreenState extends State<ProfileDetailScreenView>
                         ),
                         SizedBox(height: 5.0),
                         Text(
-                          record.salaryPercentageDistributed == 0
-                              ? "Balance in ${record.currencyCode}"
+                          record.salaryPercentageDistributed == 0 ? "Balance in ${record.currencyCode}"
                               : record.disbursementType == "FIXEDAMOUNT" &&
                                     record.salaryPercentageDistributed > 0
-                              ? "Disbursement : ${record.currencyCode} ${formatAmount(record.salaryPercentageDistributed)}"
-                              : "Disbursement : ${record.currencyCode} ${formatAmount(record.salaryPercentageDistributed)}%",
+                              ? record.currencyCode=="GYD"?
+                          "Disbursement : GYD ${formatAmount(record.salaryPercentageDistributed)}":
+                              "Disbursement : GYD ${formatAmount(record.salaryPercentageDistributed)}(in USD)"
+                              : "Disbursement : GYD ${formatAmount(record.salaryPercentageDistributed)}%",
                           style: AppTextStyles().textStyle12Black,
                         ),
-
                         //Text(  record., style: AppTextStyles().textStyle12BlackBold),
                       ],
                     ), //),

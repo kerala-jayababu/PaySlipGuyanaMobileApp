@@ -35,7 +35,7 @@ class AddClockInOutController extends GetxController {
     reasonController.text="";
 
   }
-  Future<void> pickTime(BuildContext context) async {
+  Future<void> pickTime(String outTime,String inTime,String missingType,BuildContext context) async {
     final picked = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
@@ -48,19 +48,53 @@ class AddClockInOutController extends GetxController {
         );
       },
     );
+    //print("Entry outTime: $outTime");
+    //print("Exit inTime: $inTime");
+
 
     if (picked != null) {
       selectedTime = picked;
-      // 👇 FORCE AM/PM using DateFormat
       final now = DateTime.now();
-      final dateTime = DateTime(
+      final selectDateTime = DateTime(
         now.year,
         now.month,
         now.day,
         picked.hour,
         picked.minute,
       );
-      selectedTimeText.value = DateFormat('hh:mm a').format(dateTime);
+
+      if(missingType=="IN"){
+        DateTime dateTime = DateTime.parse(outTime);
+        int outMinutes = dateTime.hour * 60 + dateTime.minute;
+        int inMinutes = picked.hour * 60 + picked.minute;
+        //print("Out Minutes: $outMinutes");
+        //print("In Minutes: $inMinutes");
+      /*  if (outMinutes < inMinutes) {
+
+          showSnackBar(
+            bgColor: Colors.red,
+            message: "Exit time must be greater than Entry time;",
+            context: context,
+          );
+          return;
+        }*/
+        selectedTimeText.value = DateFormat('hh:mm a').format(selectDateTime);
+      }else{
+        DateTime dateTime = DateTime.parse(inTime);
+        int inMinutes = dateTime.hour * 60 + dateTime.minute;
+        int outMinutes = picked.hour * 60 + picked.minute;
+        //print("Out Minutes: $outMinutes");
+        //print("In Minutes: $inMinutes");
+      /*  if (inMinutes > outMinutes) {
+          showSnackBar(
+            bgColor: Colors.red,
+            message: "Entry time must be less than Exit time",
+            context: context,
+          );
+          return;
+        }*/
+        selectedTimeText.value = DateFormat('hh:mm a').format(selectDateTime);
+      }
       validateForm();
     }
   }

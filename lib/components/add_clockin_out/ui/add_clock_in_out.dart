@@ -8,10 +8,13 @@ import 'package:payslipguyana/config/strings.dart';
 import 'package:payslipguyana/routes/routes.dart';
 
 class AddMissingScreenView extends StatelessWidget {
-  AddMissingScreenView({required this.date,required this.idClock,required this.missingType,Key? key}) : super(key: key);
+  AddMissingScreenView({required this.date,required this.idClock,required this.missingType,
+    required this.inTime,required this.outTime,Key? key}) : super(key: key);
   String date;
   String idClock;
   String missingType;
+  String inTime;
+  String outTime;
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +31,10 @@ class AddMissingScreenView extends StatelessWidget {
               AppStrings.addMissingDetails,
               style: AppTextStyles().textStyle14WhiteBold,
             ),
-            Text(
+          /* Text(
               AppStrings.addMissingDetail2,
               style: AppTextStyles().textStyle10White,
-            ),
+            ),*/
           ],
         ),
         actions: [],
@@ -42,7 +45,7 @@ class AddMissingScreenView extends StatelessWidget {
           icon: Icon(Icons.arrow_back, size: 20.0, color: Colors.white),
         ),
       ),
-      body: AddMissingScreen(idClock:idClock,date: date,missingType: missingType),
+      body: AddMissingScreen(idClock:idClock,date: date,missingType: missingType,inTime:inTime,outTime: outTime),
     );
   }
 }

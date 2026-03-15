@@ -11,28 +11,34 @@ import 'package:payslipguyana/config/palette.dart';
 import 'package:payslipguyana/routes/routes.dart';
 
 class AddOvertimeScreen extends StatefulWidget {
-  AddOvertimeScreen({required this.date,required this.startTime,Key? key}) : super(key: key);
+  AddOvertimeScreen({required this.date, required this.startTime, Key? key})
+    : super(key: key);
   String date;
   String startTime;
+
   @override
   State<AddOvertimeScreen> createState() => _AddOvertimeScreenState();
 }
 
 class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
-
-  late final AddOverTimeController addOverTimeController = Get.put(AddOverTimeController(
-      AddOvertimeRepository(),widget.date,widget.startTime));
+  late final AddOverTimeController addOverTimeController = Get.put(
+    AddOverTimeController(
+      AddOvertimeRepository(),
+      widget.date,
+      widget.startTime,
+    ),
+  );
 
   @override
   void dispose() {
     super.dispose();
   }
+
   @override
   void initState() {
     super.initState();
     addOverTimeController.clearData();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +65,10 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => addOverTimeController.pickDate(true, context),
+                    onTap: () {
+                      FocusScope.of(context).requestFocus(FocusNode());
+                      addOverTimeController.pickDate(true, context);
+                    },
                     child: Container(
                       decoration: boxDecoration(
                         color: Colors.grey.shade100,
@@ -94,24 +103,32 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                 ),
                 SizedBox(width: 10.0),
                 Expanded(
-                  child: GestureDetector(
-                    onTap: () => addOverTimeController.pickTime(true, context),
-                    child: Container(
-                      decoration: boxDecoration(
-                        color: Colors.grey.shade100,
-                        radius: 10.0,
-                      ),
-                      padding: EdgeInsets.all(15.0),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.access_time_rounded,
-                            color: Colors.black,
-                            size: 20.0,
-                          ),
-                          SizedBox(width: 10.0),
-                          Obx(() {
-                            return Text(
+                  child: Obx(() {
+                    return GestureDetector(
+                      onTap: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
+                        if (addOverTimeController.isStartTimeEnabled.value) {
+                          addOverTimeController.pickTime(true, context);
+                        }
+                      },
+                      child: Container(
+                        decoration: boxDecoration(
+                          color: Colors.grey.shade100,
+                          radius: 10.0,
+                        ),
+                        padding: EdgeInsets.all(15.0),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.access_time_rounded,
+                              color:
+                                  addOverTimeController.isStartTimeEnabled.value
+                                  ? Colors.black
+                                  : Colors.black26,
+                              size: 20.0,
+                            ),
+                            SizedBox(width: 10.0),
+                            Text(
                               addOverTimeController
                                       .selectedStartTimeText
                                       .value
@@ -120,13 +137,16 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                                   : addOverTimeController
                                         .selectedStartTimeText
                                         .value,
-                              style: AppTextStyles().textStyle14Black54,
-                            );
-                          }),
-                        ],
+                              style:
+                                  addOverTimeController.isStartTimeEnabled.value
+                                  ? AppTextStyles().textStyle14Black54
+                                  : AppTextStyles().textStyleHint14,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ),
               ],
             ),
@@ -139,24 +159,32 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
             Row(
               children: [
                 Expanded(
-                  child: GestureDetector(
-                    onTap: () => addOverTimeController.pickDate(false, context),
-                    child: Container(
-                      decoration: boxDecoration(
-                        color: Colors.grey.shade100,
-                        radius: 10.0,
-                      ),
-                      padding: EdgeInsets.all(15.0),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.calendar_month,
-                            color: Colors.black,
-                            size: 20.0,
-                          ),
-                          SizedBox(width: 10.0),
-                          Obx(() {
-                            return Text(
+                  child: Obx(() {
+                    return GestureDetector(
+                      onTap: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
+                        if (addOverTimeController.isEndDateEnabled.value) {
+                          addOverTimeController.pickDate(false, context);
+                        }
+                      },
+                      child: Container(
+                        decoration: boxDecoration(
+                          color: Colors.grey.shade100,
+                          radius: 10.0,
+                        ),
+                        padding: EdgeInsets.all(15.0),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.calendar_month,
+                              color:
+                                  addOverTimeController.isEndDateEnabled.value
+                                  ? Colors.black
+                                  : Colors.black26,
+                              size: 20.0,
+                            ),
+                            SizedBox(width: 10.0),
+                            Text(
                               addOverTimeController
                                       .selectedEndDateText
                                       .value
@@ -165,34 +193,45 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                                   : addOverTimeController
                                         .selectedEndDateText
                                         .value,
-                              style: AppTextStyles().textStyle14Black54,
-                            );
-                          }),
-                        ],
+                              style:
+                                  addOverTimeController.isEndDateEnabled.value
+                                  ? AppTextStyles().textStyle14Black54
+                                  : AppTextStyles().textStyleHint14,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ),
                 SizedBox(width: 10.0),
                 Expanded(
-                  child: GestureDetector(
-                    onTap: () => addOverTimeController.pickTime(false, context),
-                    child: Container(
-                      decoration: boxDecoration(
-                        color: Colors.grey.shade100,
-                        radius: 10.0,
-                      ),
-                      padding: EdgeInsets.all(15.0),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.access_time_rounded,
-                            color: Colors.black,
-                            size: 20.0,
-                          ),
-                          SizedBox(width: 10.0),
-                          Obx(() {
-                            return Text(
+                  child: Obx(() {
+                    return GestureDetector(
+                      onTap: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
+                        if (addOverTimeController.isEndTimeEnabled.value) {
+                          addOverTimeController.pickTime(false, context);
+                        }
+                      },
+                      child: Container(
+                        decoration: boxDecoration(
+                          color: Colors.grey.shade100,
+                          radius: 10.0,
+                        ),
+                        padding: EdgeInsets.all(15.0),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.access_time_rounded,
+                              color:
+                                  addOverTimeController.isEndDateEnabled.value
+                                  ? Colors.black
+                                  : Colors.black26,
+                              size: 20.0,
+                            ),
+                            SizedBox(width: 10.0),
+                            Text(
                               addOverTimeController
                                       .selectedEndTimeText
                                       .value
@@ -201,13 +240,16 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                                   : addOverTimeController
                                         .selectedEndTimeText
                                         .value,
-                              style: AppTextStyles().textStyle14Black54,
-                            );
-                          }),
-                        ],
+                              style:
+                                  addOverTimeController.isEndTimeEnabled.value
+                                  ? AppTextStyles().textStyle14Black54
+                                  : AppTextStyles().textStyleHint14,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ),
               ],
             ),
@@ -222,7 +264,7 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      "Calculate Duration",
+                      "Calculated Duration",
                       style: AppTextStyles().textStyle14Black54,
                     ),
                   ),
@@ -246,6 +288,7 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
 
               return GestureDetector(
                 onTap: () {
+                  FocusScope.of(context).requestFocus(FocusNode());
                   addOverTimeController.pickFile(
                     context,
                     fileType: FileType.custom,
@@ -306,8 +349,10 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 GestureDetector(
-                  onTap: () =>
-                      context.go("/$routeDashboard/$routeOvertimeTransaction"),
+                  onTap: () {
+                    FocusScope.of(context).requestFocus(FocusNode());
+                    context.go("/$routeDashboard/$routeOvertimeTransaction");
+                  },
                   child: Container(
                     decoration: boxDecorationBorder(
                       radius: 8.0,
@@ -328,48 +373,11 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                 ),
                 SizedBox(width: 5.0),
                 Obx(() {
-                  return !addOverTimeController.isSubmitEnabled.value?
-                  Container(
-                    decoration: boxDecoration(color: Colors.grey.shade100,radius: 8.0),
-                    padding: EdgeInsets.only(
-                      left: 30.0,
-                      right: 30.0,
-                      top: 6.0,
-                      bottom: 6.0,
-                    ),
-                    child: Text(
-                      "Submit",
-                      style: AppTextStyles().textStyle14Black54,
-                    ),
-                    // ),
-                  ):
-                  addOverTimeController.isLoading.value
-                      ? Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CircularProgressIndicator(
-                              color: AppColors().blueColor,
-                            ),
-                          ],
-                        )
-                      :
-                         GestureDetector(
-                    onTap: (){
-      FocusScope.of(context).requestFocus(FocusNode());
-      addOverTimeController.submitOvertimeTransaction(context);
-                    },
-                    child:
-                        Container(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                AppColors().blueColor,
-                                AppColors().blueColor2,
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(8.0),
+                  return !addOverTimeController.isSubmitEnabled.value
+                      ? Container(
+                          decoration: boxDecoration(
+                            color: Colors.grey.shade100,
+                            radius: 8.0,
                           ),
                           padding: EdgeInsets.only(
                             left: 30.0,
@@ -379,10 +387,51 @@ class _AddOvertimeScreenState extends State<AddOvertimeScreen> {
                           ),
                           child: Text(
                             "Submit",
-                            style: AppTextStyles().textStyle14WhiteBold,
+                            style: AppTextStyles().textStyle14Black54,
                           ),
                           // ),
-                        ));
+                        )
+                      : addOverTimeController.isLoading.value
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircularProgressIndicator(
+                              color: AppColors().blueColor,
+                            ),
+                          ],
+                        )
+                      : GestureDetector(
+                          onTap: () {
+                            FocusScope.of(context).requestFocus(FocusNode());
+                            addOverTimeController.submitOvertimeTransaction(
+                              context,
+                            );
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  AppColors().blueColor,
+                                  AppColors().blueColor2,
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                            padding: EdgeInsets.only(
+                              left: 30.0,
+                              right: 30.0,
+                              top: 6.0,
+                              bottom: 6.0,
+                            ),
+                            child: Text(
+                              "Submit",
+                              style: AppTextStyles().textStyle14WhiteBold,
+                            ),
+                            // ),
+                          ),
+                        );
                 }),
               ],
             ),

@@ -36,6 +36,7 @@ class OvertimeTransactionData {
   String? endDate;
   String? endTime;
   double? durationInHours;
+  String? durationText;
   String? reasonForOvertime;
   String? attachment;
   String? salaryMonthText;
@@ -66,6 +67,7 @@ class OvertimeTransactionData {
         this.endDate,
         this.endTime,
         this.durationInHours,
+        this.durationText,
         this.reasonForOvertime,
         this.attachment,
         this.salaryMonthText,
@@ -90,33 +92,34 @@ class OvertimeTransactionData {
       });
 
   OvertimeTransactionData.fromJson(Map<String, dynamic> json) {
-    idOvertimeTransaction = json['idOvertimeTransaction'];
-    idEmployee = json['idEmployee'];
-    idOvertimeType = json['idOvertimeType'];
-    startDate = json['startDate'];
-    startTime = json['startTime'];
-    endDate = json['endDate'];
-    endTime = json['endTime'];
-    durationInHours = json['durationInHours'];
-    reasonForOvertime = json['reasonForOvertime'];
-    attachment = json['attachment'];
+    idOvertimeTransaction = json['idOvertimeTransaction']??0;
+    idEmployee = json['idEmployee']??0;
+    idOvertimeType = json['idOvertimeType']??0;
+    startDate = json['startDate']??"";
+    startTime = json['startTime']??"";
+    endDate = json['endDate']??"";
+    endTime = json['endTime']??"";
+    durationInHours = json['durationInHours']??0.0;
+    durationText = json['durationText']??"";
+    reasonForOvertime = json['reasonForOvertime']??"";
+    attachment = json['attachment']??"";
     salaryMonthText = json['salaryMonthText']??"";
     salaryAccountedAmount = json['salaryAccountedAmount']??0;
-    attachmentDescription = json['attachmentDescription'];
-    file = json['file'];
-    approvalStatus = json['approvalStatus'];
-    dayType = json['dayType'];
-    createdBy = json['createdBy'];
-    createdOn = json['createdOn'];
-    apptype = json['apptype'];
-    attachmentBlob = json['attachmentBlob'];
-    employeeCode = json['employeeCode'];
-    employeeName = json['employeeName'];
-    department = json['department'];
-    designation = json['designation'];
-    idDepartment = json['idDepartment'];
-    idDesignation = json['idDesignation'];
-    otAmount = json['otAmount'];
+    attachmentDescription = json['attachmentDescription']??"";
+    file = json['file']??"";
+    approvalStatus = json['approvalStatus']??"";
+    dayType = json['dayType']??"";
+    createdBy = json['createdBy']??"";
+    createdOn = json['createdOn']??"";
+    apptype = json['apptype']??"";
+    attachmentBlob = json['attachmentBlob']??"";
+    employeeCode = json['employeeCode']??"";
+    employeeName = json['employeeName']??"";
+    department = json['department']??"";
+    designation = json['designation']??"";
+    idDepartment = json['idDepartment']??0;
+    idDesignation = json['idDesignation']??0;
+    otAmount = json['otAmount']??"";
    /* if (json['overtimeConfigs'] != null) {
       overtimeConfigs = <Null>[];
       json['overtimeConfigs'].forEach((v) {
@@ -135,6 +138,7 @@ class OvertimeTransactionData {
     data['endDate'] = this.endDate;
     data['endTime'] = this.endTime;
     data['durationInHours'] = this.durationInHours;
+    data['durationText'] = this.durationText;
     data['reasonForOvertime'] = this.reasonForOvertime;
     data['attachment'] = this.attachment;
     data['salaryMonthText'] = this.salaryMonthText;

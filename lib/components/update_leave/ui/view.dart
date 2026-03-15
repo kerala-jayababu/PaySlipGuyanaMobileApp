@@ -315,7 +315,7 @@ class _UpdateLeaveScreenState extends State<UpdateLeaveScreen> {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
-                                FocusScope.of(context).unfocus();
+                                FocusScope.of(context).requestFocus(FocusNode());
 
                                 if (updateLeaveController.yearOptions.isEmpty) {
                                   showSnackBar(
@@ -363,7 +363,7 @@ class _UpdateLeaveScreenState extends State<UpdateLeaveScreen> {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
-                                FocusScope.of(context).unfocus();
+                                FocusScope.of(context).requestFocus(FocusNode());
 
                                 if (updateLeaveController.yearOptions.isEmpty) {
                                   showSnackBar(
@@ -422,6 +422,7 @@ class _UpdateLeaveScreenState extends State<UpdateLeaveScreen> {
                                     value: updateLeaveController.isHalfDay.value,
                                     activeColor: Colors.blue,
                                     onChanged: (value) {
+FocusScope.of(context).requestFocus(FocusNode());
                                       updateLeaveController.isHalfDay.value =
                                           value ?? false;
                                       if (value!) {
@@ -584,9 +585,7 @@ class _UpdateLeaveScreenState extends State<UpdateLeaveScreen> {
                                       )
                                     : GestureDetector(
                                         onTap: () {
-                                          FocusScope.of(
-                                            context,
-                                          ).requestFocus(FocusNode());
+                                          FocusScope.of(context).requestFocus(FocusNode());
                                           updateLeaveController.pickFile(
                                             context,
                                             fileType: FileType.custom,
@@ -666,21 +665,6 @@ class _UpdateLeaveScreenState extends State<UpdateLeaveScreen> {
                               updateLeaveController.isSubmitEnabled.value &&
                                   !updateLeaveController.isSubmitting.value
                               ? () {
-                                  print(
-                                    "11111 ${updateLeaveController.selectedFile.value}",
-                                  );
-                                  print(
-                                    "22222 ${updateLeaveController.requiresDocument.value}",
-                                  );
-                                  print(
-                                    "33333 ${updateLeaveController.documentRequiredAfterDays.value}",
-                                  );
-                                  print(
-                                    "444444 ${updateLeaveController.totalLeaveDays.value}",
-                                  );
-                                  print(
-                                    "555555 ${updateLeaveController.documentRequiredAfterDays.value < updateLeaveController.totalLeaveDays.value}",
-                                  );
 
                                   FocusScope.of(
                                     context,

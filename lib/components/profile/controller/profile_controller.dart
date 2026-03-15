@@ -65,7 +65,6 @@ class ProfileController extends GetxController {
       if (result.isSuccess && result.data != null) {
         final list = result.data!.data ?? [];
 
-
         if (list.isNotEmpty) {
           profileDetail.value = list.first;
         } else {
@@ -91,11 +90,11 @@ class ProfileController extends GetxController {
       if (result.isSuccess && result.data != null) {
         final list = result.data!.data ?? [];
 
-        list.sort(
+       /* list.sort(
               (a, b) => (a.bankName ?? "")
               .toLowerCase()
               .compareTo((b.bankName ?? "").toLowerCase()),
-        );
+        );*/
 
         bankAccountList.value = list;
       }else {
@@ -129,11 +128,11 @@ class ProfileController extends GetxController {
         final list = result.data!.data ?? [];
 
         // ✅ SORT by bankName
-        list.sort(
+       /* list.sort(
               (a, b) => (a.qualificationName ?? "")
               .toLowerCase()
               .compareTo((b.qualificationName ?? "").toLowerCase()),
-        );
+        );*/
 
         qualificationList.value = list;
       } else {
@@ -167,11 +166,11 @@ class ProfileController extends GetxController {
         final list = result.data!.data ?? [];
 
         // ✅ SORT by bankName
-        list.sort(
+       /* list.sort(
               (a, b) => (a.companyName ?? "")
               .toLowerCase()
               .compareTo((b.companyName ?? "").toLowerCase()),
-        );
+        );*/
 
         experienceList.value = list;
       } else {

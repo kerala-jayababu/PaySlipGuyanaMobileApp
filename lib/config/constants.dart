@@ -1,9 +1,9 @@
 class AppConstants {
   static const String devMainUrl = "http://217.216.50.125:8083/";
-  static const String prodMainUrl = "https://api.yourcompany.com/";
+  static const String prodMainUrl = "https://payrollgia.com:444/";
 
   /////////////////////////////////
-  static const bool isProduction = false;
+  static const bool isProduction = true;
 
   static String get mainUrl => isProduction ? prodMainUrl : devMainUrl;
 
@@ -22,6 +22,7 @@ class AppConstants {
 
   ////ClockInClockOut Report//////
   static const String checkInCheckOutUrl = "Shift/GetClockInClockOutDetailsOfEmployeeGroupedByDate?";
+  static const String checkInCheckOutManualAccessUrl = "Shift/GetClockInClockOutDetails?";
   static const String updateClockInOutMissingEntriesUrl = "Shift/UpdateClockInOutMissingEntries";
 
   /////Leave Passage//////
@@ -40,7 +41,6 @@ class AppConstants {
   static const String getLeaveEmployeeUrl = "LeaveManagement/GetLeaveSetupOfAnEmployee?";
   static const String calculateLeaveDaysAsyncUrl = "LeaveManagement/CalculateLeaveDaysAsync?";
   static const String applyLeaveUrl = "LeaveManagement/AddUpdateLeaveApplication";
-  static const String updateLeaveApplicationUrl = "LeaveManagement/AddUpdateLeaveApplication";
   static const String leaveApplicationsEmployeeUrl = "LeaveManagement/GetLeaveApplicationsEmployee?";
   static const String cancelLeaveApplicationsUrl = "LeaveManagement/CancelLeaveApplication";
 
@@ -61,7 +61,7 @@ class AppConstants {
   static const String getEmployeeExperiencesUrl = "Employee/GetEmployeeExperiences?";
   //Resignation
   static const String submitResignationUrl ="EmployeeOffBoarding/SubmitResignation";
-  static const String getExitTypesUrl ="EmployeeOffBoarding/GetExitTypes";
+  static const String getExitReasonsUrl ="EmployeeOffBoarding/GetExitReasons";
   //Notification
   static const String getEmployeeNotificationUrl ="Common/GetMobileNotificationsForEmployee?";
   static const String updateEmployeeNotificationUrl ="Common/UpdateMobileNotificationReadStatus?";

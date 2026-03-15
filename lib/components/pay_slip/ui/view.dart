@@ -311,6 +311,7 @@ class _PaySlipScreenViewState extends State<PaySlipScreenView> {
                       );
                     }).toList(),
                     onChanged: (value) {
+FocusScope.of(context).requestFocus(FocusNode());
                       payslipController.selectedSalaryFromMonthId.value =
                           value!;
                     },
@@ -385,6 +386,7 @@ class _PaySlipScreenViewState extends State<PaySlipScreenView> {
                       );
                     }).toList(),
                     onChanged: (value) {
+FocusScope.of(context).requestFocus(FocusNode());
                       payslipController.selectedSalaryToMonthId.value = value!;
                     },
                   ));

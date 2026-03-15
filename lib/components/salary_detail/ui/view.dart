@@ -172,7 +172,7 @@ class _SalaryDetailScreenState extends State<SalaryDetailScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
-                "Welcome back,\n$name",
+                name,
                 style: AppTextStyles().textStyle14BlackBold,
               ),
               Text(role, style: AppTextStyles().textStyle12Black),

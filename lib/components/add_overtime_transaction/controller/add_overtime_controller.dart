@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:payslipguyana/components/add_overtime_transaction/data/repositories/add_overtime_repository.dart';
@@ -38,6 +39,9 @@ class AddOverTimeController extends GetxController {
   RxString fileName = "".obs;
   RxBool isPicking = false.obs;
   RxBool isSubmitEnabled = false.obs;
+  RxBool isStartTimeEnabled = false.obs;
+  RxBool isEndDateEnabled = false.obs;
+  RxBool isEndTimeEnabled = false.obs;
   @override
   void onInit() {
     super.onInit();
@@ -93,6 +97,9 @@ class AddOverTimeController extends GetxController {
     fileName.value = "";
     isPicking.value = false;
     isSubmitEnabled.value = false;
+    isStartTimeEnabled.value = false;
+    isEndDateEnabled.value = false;
+    isEndTimeEnabled.value = false;
   }
   void _validateForm() {
     isSubmitEnabled.value =
@@ -138,7 +145,7 @@ class AddOverTimeController extends GetxController {
 
   DateTime _combine(String date, String time) {
     //print("date $date");
-    ///print("time $time");
+    //print("time $time");
 
     final datePart = DateFormat('yyyy-MM-dd').parse(date);
     final timePart = DateFormat('hh:mm a').parse(time);
@@ -243,7 +250,30 @@ class AddOverTimeController extends GetxController {
       if(isFrom){
         selectedStartTime = picked;
       }else{
-        selectedEndTime = picked;
+        if (selectedStartTime != null) {
+
+          //print("selectedEntryTime: ${selectedStartTime!.hour}");
+
+          int entryMinutes =
+              selectedStartTime!.hour * 60 + selectedStartTime!.minute;
+
+          int exitMinutes =
+              picked.hour * 60 + picked.minute;
+
+          //print("Entry Minutes: $entryMinutes");
+          //print("Exit Minutes: $exitMinutes");
+
+          if ((exitMinutes <= entryMinutes) && (selectedStartDate==selectedEndDate)) {
+            showSnackBar(
+              bgColor: Colors.red,
+              message: "End Time cannot be earlier than Start Time",
+              context: context,
+            );
+            return;
+          }
+          selectedEndTime = picked;
+        }
+
       }
       // 👇 FORCE AM/PM using DateFormat
       final now = DateTime.now();
@@ -256,6 +286,7 @@ class AddOverTimeController extends GetxController {
       );
       if(isFrom){
         selectedStartTimeText.value = DateFormat('hh:mm a').format(dateTime);
+        isEndDateEnabled.value=true;
       }else{
         selectedEndTimeText.value = DateFormat('hh:mm a').format(dateTime);
       }
@@ -335,13 +366,30 @@ class AddOverTimeController extends GetxController {
             "${pickedOnly.year}";
 
         selectedEndDateText.value = "";
+        isStartTimeEnabled.value=true;
       } else {
-        selectedEndDate = pickedOnly;
+      if(selectedStartTime!=null &&  selectedEndTime!=null){
+        int entryMinutes =
+            selectedStartTime!.hour * 60 + selectedStartTime!.minute;
 
+        int exitMinutes =
+            selectedEndTime!.hour * 60 + selectedEndTime!.minute;
+
+        if ((exitMinutes <= entryMinutes) && (selectedStartDate==pickedOnly)) {
+          showSnackBar(
+            bgColor: Colors.red,
+            message: "End Time cannot be earlier than Start Time",
+            context: context,
+          );
+          return;
+        }
+      }
+        selectedEndDate = pickedOnly;
         selectedEndDateText.value =
         "${pickedOnly.month.toString().padLeft(2, '0')}-"
             "${pickedOnly.day.toString().padLeft(2, '0')}-"
             "${pickedOnly.year}";
+        isEndTimeEnabled.value=true;
       }
 
       calculateDurationInMinutes();

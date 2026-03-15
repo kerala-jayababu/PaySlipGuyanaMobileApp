@@ -27,10 +27,10 @@ String idSalaryMonth;
               AppStrings.editLeavePassage,
               style: AppTextStyles().textStyle14WhiteBold,
             ),
-            Text(
+            /*Text(
               AppStrings.editMissingDetail,
               style: AppTextStyles().textStyle10White,
-            ),
+            ),*/
           ],
         ),
         actions: [],

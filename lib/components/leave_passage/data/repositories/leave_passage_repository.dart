@@ -59,6 +59,16 @@ class LeavePassageRepository {
     required String idFinancialYear,
     required String leavePassageID,required LeavePassageData leavePassageData}
       ) async {
+    /*print("Body ${ {
+      "idEmployee": employeeID,
+      "idLeavePassage": leavePassageID,
+      "remarks": remarks,
+      "idFinancialYear": idFinancialYear,
+      "idSalaryMonth": idSalaryMonth,
+      "salaryMonthText": salaryMonthText,
+      "approvalStatus": leavePassageData.approvalStatus,
+    }}");*/
+
     final body = {
       "idEmployee": employeeID,
       "idLeavePassage": leavePassageID,
@@ -67,7 +77,7 @@ class LeavePassageRepository {
       "idSalaryMonth": idSalaryMonth,
       "salaryMonthText": salaryMonthText,
       "approvalStatus": leavePassageData.approvalStatus,
-      "leavePassageAmount": leavePassageData.leavePassageAmount,
+      /*"leavePassageAmount": leavePassageData.leavePassageAmount,
       "employeeCode":leavePassageData.employeeCode,
       "employeeName":leavePassageData.employeeName,
       "departmentName": leavePassageData.departmentName,
@@ -76,7 +86,7 @@ class LeavePassageRepository {
       "idDesignation": leavePassageData.idDesignation,
       "financialYearFrom": leavePassageData.financialYearFrom,
       "financialYearTo": leavePassageData.financialYearTo,
-      "leavePassageAmountFromLeavePassageAmount": leavePassageData.leavePassageAmountFromLeavePassageAmount,
+      "leavePassageAmountFromLeavePassageAmount": leavePassageData.leavePassageAmountFromLeavePassageAmount,*/
     };
 
     return await apiHelper.post<String>(

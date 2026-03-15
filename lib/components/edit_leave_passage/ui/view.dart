@@ -14,17 +14,24 @@ import 'package:payslipguyana/config/palette.dart';
 import 'package:payslipguyana/routes/routes.dart';
 
 class EditLeavePassageScreen extends StatefulWidget {
-  EditLeavePassageScreen({required this.leavePassageID,required this.leavePassageData,required this.idSalaryMonth,Key? key}) : super(key: key);
+  EditLeavePassageScreen({
+    required this.leavePassageID,
+    required this.leavePassageData,
+    required this.idSalaryMonth,
+    Key? key,
+  }) : super(key: key);
   String leavePassageID;
   String idSalaryMonth;
   LeavePassageData leavePassageData;
+
   @override
   State<EditLeavePassageScreen> createState() => _EditLeavePassageScreenState();
 }
 
 class _EditLeavePassageScreenState extends State<EditLeavePassageScreen> {
-
-  final EditLeavePassageController editLeavePassageController = Get.put(EditLeavePassageController(LeavePassageRepository()),);
+  final EditLeavePassageController editLeavePassageController = Get.put(
+    EditLeavePassageController(LeavePassageRepository()),
+  );
 
   @override
   void dispose() {
@@ -34,57 +41,68 @@ class _EditLeavePassageScreenState extends State<EditLeavePassageScreen> {
   @override
   void initState() {
     super.initState();
-    editLeavePassageController.loadUserProfile();
-
+    editLeavePassageController.loadUserProfile().then((val) {
+      editLeavePassageController.fetchSalaryMonthList(
+        widget.idSalaryMonth,
+        widget.leavePassageData.remarks!,
+        context,
+      );
+    });
   }
+
   @override
   Widget build(BuildContext context) {
     final double topPadding = MediaQuery.of(context).padding.top;
-    editLeavePassageController.fetchSalaryMonthList(widget.idSalaryMonth,widget.leavePassageData.remarks!,context);
     return Padding(
-        padding: EdgeInsets.only(top: topPadding,left: 15.0,right: 15.0,bottom: 15.0),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SizedBox(height: 15.0),
-              Obx(() {
-                return profileWidget(
-                  editLeavePassageController.userName.value,
-                  editLeavePassageController.userRole.value,
-                  editLeavePassageController.userImage.value,
+      padding: EdgeInsets.only(
+        top: topPadding,
+        left: 15.0,
+        right: 15.0,
+        bottom: 15.0,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            SizedBox(height: 15.0),
+            /*Obx(() {
+              return profileWidget(
+                editLeavePassageController.userName.value,
+                editLeavePassageController.userRole.value,
+                editLeavePassageController.userImage.value,
+              );
+            }),
+            SizedBox(height: 20.0),*/
+            Text("Salary Month", style: AppTextStyles().textStyle14Black),
+            SizedBox(height: 5.0),
+            Obx(() {
+              if (editLeavePassageController.isMonthsLoading.value) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors().blueColor,
+                  ),
                 );
-              }),
-              SizedBox(height: 20.0),
-              Text(
-               "Salary Month",
-                style: AppTextStyles().textStyle14Black,
-              ),
-              SizedBox(height:5.0),
-              Obx(() {
-                if (editLeavePassageController.isMonthsLoading.value) {
-                  return Center(child: CircularProgressIndicator(color: AppColors().blueColor));
-                }
+              }
 
-                final records = editLeavePassageController.salaryMonthsList;
+              final records = editLeavePassageController.salaryMonthsList;
 
-                if (records.isEmpty) {
-                  return Center(
-                    child: Text(
-                      "No data found!",
-                      style: AppTextStyles().textStyle14Black,
-                    ),
-                  );
-                }
+              if (records.isEmpty) {
+                return Center(
+                  child: Text(
+                    "No data found!",
+                    style: AppTextStyles().textStyle14Black,
+                  ),
+                );
+              }
 
-                return DropdownButtonHideUnderline(
-                    child: DropdownButton2<String>(
-                    isExpanded: true,
-                    hint: Text(
+              return DropdownButtonHideUnderline(
+                child: DropdownButton2<String>(
+                  isExpanded: true,
+                  hint: Text(
                     "Select Month",
                     style: AppTextStyles().textStyle14Black,
-                ),
+                  ),
                   buttonStyleData: ButtonStyleData(
                     height: 50,
                     width: double.infinity,
@@ -101,104 +119,114 @@ class _EditLeavePassageScreenState extends State<EditLeavePassageScreen> {
                       color: Colors.grey.shade100,
                     ),
                   ),
-                  value: editLeavePassageController.salaryMonthsList.any(
+                  value:
+                      editLeavePassageController.salaryMonthsList.any(
                         (e) =>
-                    e.idSalaryMonth?.toString() ==
-                        editLeavePassageController.idSalaryMonth.value,
-                  )
+                            e.idSalaryMonth?.toString() ==
+                            editLeavePassageController.idSalaryMonth.value,
+                      )
                       ? editLeavePassageController.idSalaryMonth.value
                       : null,
 
                   items: editLeavePassageController.salaryMonthsList
                       .map(
                         (month) => DropdownMenuItem<String>(
-                      value: month.idSalaryMonth?.toString(),
-                      child: Text(
-                        month.salaryMonthText ?? "",
-                        style: AppTextStyles().textStyle12Black,
-                      ),
-                    ),
-                  )
+                          value: month.idSalaryMonth?.toString(),
+                          child: Text(
+                            month.salaryMonthText ?? "",
+                            style: AppTextStyles().textStyle12Black,
+                          ),
+                        ),
+                      )
                       .toList(),
 
                   onChanged: (value) {
+FocusScope.of(context).requestFocus(FocusNode());
                     if (value == null) return;
 
                     editLeavePassageController.idSalaryMonth.value = value;
 
                     // 🔥 FIND SELECTED MODEL
-                    final selected = editLeavePassageController.salaryMonthsList.firstWhere(
+                    final selected = editLeavePassageController.salaryMonthsList
+                        .firstWhere(
                           (e) => e.idSalaryMonth?.toString() == value,
-                    );
+                        );
 
                     // 🔥 SPLIT MONTH & YEAR
                     editLeavePassageController.splitMonthYear(
-                      selected.salaryMonthText,
+                      selected.salaryMonthText
                     );
                   },
-                ));
-              }),
-              SizedBox(height: 15.0),
-              Text(
-              "Remark",
-                style: AppTextStyles().textStyle14Black,
-              ),
-              SizedBox(height: 10.0),
-              Container(
-                decoration: boxDecoration(color: Colors.grey.shade100,radius: 10.0),
-                child: customTextField(
-                  controller: editLeavePassageController.remarkController,
-                  isIconVisible: false,
-                  isEnable: true,
-                  maxLine: 4,
-                  maxLength: 200,
-                  hintText: "",
-                  onChanged: (val) {},
-                  validator: (value) {
-                    return null;
-                  },
-                  textInputAction: TextInputAction.done,
-                  keyboardType: TextInputType.multiline,
-                  icon: Icons.email_outlined,
                 ),
+              );
+            }),
+            SizedBox(height: 15.0),
+            Text("Remark", style: AppTextStyles().textStyle14Black),
+            SizedBox(height: 10.0),
+            Container(
+              decoration: boxDecoration(
+                color: Colors.grey.shade100,
+                radius: 10.0,
               ),
-              SizedBox(height: 15.0),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  GestureDetector(
-                    onTap: () => context.go(
-                      "/$routeDashboard/$routeLeavePassage",
+              child: customTextField(
+                controller: editLeavePassageController.remarkController,
+                isIconVisible: false,
+                isEnable: true,
+                maxLine: 4,
+                maxLength: 200,
+                hintText: "",
+                onChanged: (val) {},
+                validator: (value) {
+                  return null;
+                },
+                textInputAction: TextInputAction.done,
+                keyboardType: TextInputType.multiline,
+                icon: Icons.email_outlined,
+              ),
+            ),
+            SizedBox(height: 15.0),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () =>
+                      context.go("/$routeDashboard/$routeLeavePassage"),
+                  child: Container(
+                    decoration: boxDecorationBorder(
+                      radius: 8.0,
+                      borderColor: Colors.black12,
+                      color: AppColors().bgWhiteColor,
                     ),
-                    child: Container(
-                      decoration: boxDecorationBorder(
-                        radius: 8.0,
-                        borderColor: Colors.black12,
-                        color: AppColors().bgWhiteColor,
-                      ),
-                      padding: EdgeInsets.only(
-                        left: 30.0,
-                        right: 30.0,
-                        top: 6.0,
-                        bottom: 6.0,
-                      ),
-                      child: Text(
-                        "Close",
-                        style: AppTextStyles().textStyle14Black,
-                      ),
+                    padding: EdgeInsets.only(
+                      left: 30.0,
+                      right: 30.0,
+                      top: 6.0,
+                      bottom: 6.0,
+                    ),
+                    child: Text(
+                      "Close",
+                      style: AppTextStyles().textStyle14Black,
                     ),
                   ),
-                  SizedBox(width: 5.0),
-                  Obx(() {
-    if (editLeavePassageController.isLoading.value) {
-    return Center(child: CircularProgressIndicator(color: AppColors().blueColor));
-    }
-    return
-                  GestureDetector(
-                    onTap: (){
-      FocusScope.of(context).requestFocus(FocusNode());
-      editLeavePassageController.updateLeavePassage(widget.leavePassageID,widget.leavePassageData,context);
+                ),
+                SizedBox(width: 5.0),
+                Obx(() {
+                  if (editLeavePassageController.isLoading.value) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors().blueColor,
+                      ),
+                    );
+                  }
+                  return GestureDetector(
+                    onTap: () {
+                      FocusScope.of(context).requestFocus(FocusNode());
+                      editLeavePassageController.updateLeavePassage(
+                        widget.leavePassageID,
+                        widget.leavePassageData,
+                        context,
+                      );
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -223,41 +251,40 @@ class _EditLeavePassageScreenState extends State<EditLeavePassageScreen> {
                         style: AppTextStyles().textStyle14WhiteBold,
                       ),
                     ),
-                  );})
-                ],
-              ),
-            ],
-          ),
+                  );
+                }),
+              ],
+            ),
+          ],
         ),
-      );
+      ),
+    );
   }
+
   Widget profileWidget(String name, String role, String image) {
     return Row(
       children: [
         image.isEmpty
             ? CircleAvatar(
-          radius: 20,
-          backgroundImage: AssetImage(AppImages.profileImage),
-          backgroundColor: Colors.grey.shade200,
-        )
+                radius: 20,
+                backgroundImage: AssetImage(AppImages.profileImage),
+                backgroundColor: Colors.grey.shade200,
+              )
             : CircleAvatar(
-          radius: 20,
-          backgroundColor: Colors.grey.shade200,
-          child: ClipOval(child: base64ImageWidget(base64: image)),
-        ),
+                radius: 20,
+                backgroundColor: Colors.grey.shade200,
+                child: ClipOval(child: base64ImageWidget(base64: image)),
+              ),
         SizedBox(width: 10.0),
-        Expanded(child:
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Text(
-              name,
-              style: AppTextStyles().textStyle14BlackBold,
-            ),
-            Text(role, style: AppTextStyles().textStyle12Black),
-          ],
-        )
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(name, style: AppTextStyles().textStyle14BlackBold),
+              Text(role, style: AppTextStyles().textStyle12Black),
+            ],
+          ),
         ),
       ],
     );

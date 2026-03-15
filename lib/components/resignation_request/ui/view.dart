@@ -29,7 +29,9 @@ class ResignationScreenViewState extends State<ResignationScreenView>
   @override
   void initState() {
     super.initState();
-    resignationController.fetchProfileDetail();
+    resignationController.clearData();
+    resignationController.fetchExitTypes();
+    //resignationController.fetchProfileDetail();
   }
 
   @override
@@ -51,7 +53,8 @@ class ResignationScreenViewState extends State<ResignationScreenView>
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Obx(() {
+            SizedBox(height: 15.0),
+           /* Obx(() {
               if (resignationController.isProfileLoading.value) {
                 return const Center(child: CircularProgressIndicator());
               }
@@ -69,7 +72,7 @@ class ResignationScreenViewState extends State<ResignationScreenView>
                 profileDetail.designation!,
                 profileDetail.department!,
               );
-            }),
+            }),*/
             exitReason(
               /* gender: profileDetail.gender!,
                 currentStatus: profileDetail.currentStatus!,
@@ -191,48 +194,58 @@ class ResignationScreenViewState extends State<ResignationScreenView>
               children: [
                 Text("Exit Reason", style: AppTextStyles().textStyle12BlackBold),
                 SizedBox(height: 5.0),
-                Obx(() {
-                  if (resignationController.isExitTypeLoading.value) {
-                    return const CircularProgressIndicator();
-                  }
+              Obx(() {
+                if (resignationController.isExitTypeLoading.value) {
 
-                  return DropdownButtonHideUnderline(
-                      child: DropdownButton2<ExitTypeModel>(
-                      isExpanded: true,
-                      hint: Text(
+                  return const Center(
+                    child: CircularProgressIndicator());
+                }
+
+                return DropdownButtonHideUnderline(
+                  child: DropdownButton2<ExitData>(
+                    isExpanded: true,
+                    hint: Text(
                       "Select Exit Type",
                       style: AppTextStyles().textStyle12Black54,
-                  ),
+                    ),
 
                     value: resignationController.selectedExitType.value,
+
                     items: resignationController.exitTypes.map((item) {
-                      return DropdownMenuItem<ExitTypeModel>(
-                        value: item,
-                        child: Text(item.typeName, style: AppTextStyles().textStyle12Black),
+                      return DropdownMenuItem<ExitData>(
+                        value: item, // ✅ fixed
+                        child: Text(
+                          item.reasonName ?? '', // ✅ fixed field
+                          style: AppTextStyles().textStyle12Black,
+                        ),
                       );
                     }).toList(),
+
                     onChanged: (value) {
                       FocusScope.of(context).requestFocus(FocusNode());
                       resignationController.selectedExitType.value = value;
                     },
-                        buttonStyleData: ButtonStyleData(
-                          height: 50,
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5.0),
-                            color: Colors.grey.shade100,
-                          ),
-                        ),
-                        dropdownStyleData: DropdownStyleData(
-                          maxHeight: 300,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5.0),
-                            color: Colors.grey.shade100,
-                          ),
-                        ),
-                  ));
-                }),
+
+                    buttonStyleData: ButtonStyleData(
+                      height: 50,
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5.0),
+                        color: Colors.grey.shade100,
+                      ),
+                    ),
+
+                    dropdownStyleData: DropdownStyleData(
+                      maxHeight: 300,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5.0),
+                        color: Colors.grey.shade100,
+                      ),
+                    ),
+                  ),
+                );
+              }),
                 SizedBox(height: 10.0),
                 Text("Reason", style: AppTextStyles().textStyle12BlackBold),
                 SizedBox(height: 5.0),
@@ -320,6 +333,7 @@ class ResignationScreenViewState extends State<ResignationScreenView>
             padding: EdgeInsets.all(10.0),
             child: InkWell(
               onTap: () {
+                FocusScope.of(context).requestFocus(FocusNode());
                 resignationController.pickDate(context);
               },
               child: customTextField(

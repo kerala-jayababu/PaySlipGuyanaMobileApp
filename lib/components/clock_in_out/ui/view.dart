@@ -457,8 +457,7 @@ class _ClockInOutScreenViewState extends State<ClockInOutScreenView> {
                                       physics: const ScrollPhysics(),
                                       itemCount: record.clockDetails!.length,
                                       itemBuilder: (context, ind) {
-                                        final recordData =
-                                            record.clockDetails![ind];
+                                        final recordData = record.clockDetails![ind];
                                         return Padding(
                                           padding: EdgeInsets.only(bottom: 2.0),
                                           child: Row(
@@ -472,8 +471,9 @@ class _ClockInOutScreenViewState extends State<ClockInOutScreenView> {
                                                     radius: 5.0,
                                                   ),
                                                   child: recordData.inTime!.isEmpty ?GestureDetector(
+                                                    behavior: HitTestBehavior.opaque,
                                                             onTap: () => context.go(
-                                                              "/$routeDashboard/$routeClockInOut/$routeAddCheckInCheckOut?missingType=${recordData.outTime!.isEmpty ? "OUT" : "IN"}&idClock=${record.clockDetails![0].idClockDetails}&date=${formatAttendanceDate(record.clockDate!, false)}",
+                                                              "/$routeDashboard/$routeClockInOut/$routeAddCheckInCheckOut?missingType=${recordData.outTime!.isEmpty ? "OUT" : "IN"}&idClock=${recordData.idClockDetails}&date=${formatAttendanceDate(record.clockDate!, false)}&inTime=${recordData.inTime}&outTime=${recordData.outTime}",
                                                             ),
                                                             child: Column(
                                                               crossAxisAlignment:
@@ -513,8 +513,9 @@ class _ClockInOutScreenViewState extends State<ClockInOutScreenView> {
                                                   child:
                                                       recordData.outTime!.isEmpty
                                                       ? GestureDetector(
+                                                        behavior: HitTestBehavior.opaque,
                                                             onTap: () => context.go(
-                                                              "/$routeDashboard/$routeClockInOut/$routeAddCheckInCheckOut?missingType=${recordData.outTime!.isEmpty ? "OUT" : "IN"}&idClock=${record.clockDetails![0].idClockDetails}&date=${formatAttendanceDate(record.clockDate!, false)}",
+                                                              "/$routeDashboard/$routeClockInOut/$routeAddCheckInCheckOut?missingType=${recordData.outTime!.isEmpty ? "OUT" : "IN"}&idClock=${recordData.idClockDetails}&date=${formatAttendanceDate(record.clockDate!, false)}&inTime=${recordData.inTime}&outTime=${recordData.outTime}",
                                                             ),
                                                             child: Column(
                                                               crossAxisAlignment:
@@ -652,6 +653,7 @@ class _ClockInOutScreenViewState extends State<ClockInOutScreenView> {
                 SizedBox(height: 10.0),
                 InkWell(
                   onTap: () {
+FocusScope.of(context).requestFocus(FocusNode());
                     clockInOutController.pickFromDate(context);
                   },
                   child: customTextField(
@@ -688,6 +690,7 @@ class _ClockInOutScreenViewState extends State<ClockInOutScreenView> {
                 SizedBox(height: 10.0),
                 InkWell(
                   onTap: () {
+FocusScope.of(context).requestFocus(FocusNode());
                     clockInOutController.pickToDate(context);
                   },
                   child: customTextField(

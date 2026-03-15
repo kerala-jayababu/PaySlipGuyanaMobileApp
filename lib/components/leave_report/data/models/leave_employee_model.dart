@@ -12,6 +12,7 @@ class LeaveApplicationsEmployeeModel {
   String? toDate;
   dynamic totalLeaveDays;
   String? approvalStatus;
+  String? halfDayType;
   String? applicationStatus;
   String? appliedOn;
 
@@ -29,6 +30,7 @@ class LeaveApplicationsEmployeeModel {
         this.toDate,
         this.totalLeaveDays,
         this.approvalStatus,
+        this.halfDayType,
         this.applicationStatus,
         this.appliedOn});
 
@@ -47,6 +49,7 @@ class LeaveApplicationsEmployeeModel {
     totalLeaveDays = json['totalLeaveDays']??"0";
     approvalStatus = json['approvalStatus']??"";
     applicationStatus = json['applicationStatus']??"";
+    halfDayType = json['halfDayType']??"F";
     appliedOn = json['appliedOn']??"";
   }
 
@@ -66,6 +69,7 @@ class LeaveApplicationsEmployeeModel {
     data['totalLeaveDays'] = this.totalLeaveDays;
     data['approvalStatus'] = this.approvalStatus;
     data['applicationStatus'] = this.applicationStatus;
+    data['halfDayType'] = this.halfDayType;
     data['appliedOn'] = this.appliedOn;
     return data;
   }

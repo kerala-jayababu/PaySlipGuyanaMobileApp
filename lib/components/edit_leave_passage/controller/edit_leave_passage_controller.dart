@@ -15,7 +15,6 @@ class EditLeavePassageController extends GetxController {
   EditLeavePassageController(this.leavePassageRepository);
 
   TextEditingController remarkController = TextEditingController();
-  RxString idFinancialYear = "".obs;
   RxString idSalaryMonth = "".obs;
   RxString salaryMonthText = "".obs;
   var isMonthsLoading = false.obs;
@@ -46,7 +45,7 @@ class EditLeavePassageController extends GetxController {
 
       if (result.isSuccess && result.data != null) {
         salaryMonthsList.value = result.data!;
-        filterAndSortSalaryMonths(idSalaryMonth);
+        await filterAndSortSalaryMonths(idSalaryMonth);
       } else {
         salaryMonthsList.clear();
         showSnackBar(
@@ -65,12 +64,11 @@ class EditLeavePassageController extends GetxController {
       isMonthsLoading(false);
     }
   }
-  void filterAndSortSalaryMonths(salaryMonthID) {
+  Future filterAndSortSalaryMonths(salaryMonthID) async {
     //print("salaryMonthID $salaryMonthID");
     final currentYear = DateTime.now().year;
 
-    final filtered = salaryMonthsList
-        .where((e) {
+    final filtered = await salaryMonthsList.where((e) {
       if (e.salaryMonthText == null) return false;
 
       final year = int.tryParse(
@@ -78,35 +76,34 @@ class EditLeavePassageController extends GetxController {
       );
 
       return year == currentYear;
-    })
-        .toList();
-
+    }).toList();
+    //print("AAAAAAAAAAAAAAAAAAAAA");
     // Sort latest first
-    filtered.sort((a, b) =>
-        DateTime.parse(b.salaryMonthDate!)
-            .compareTo(DateTime.parse(a.salaryMonthDate!)));
-
-    salaryMonthsList.value = filtered;
-
+    filtered.sort((a, b) => DateTime.parse(b.salaryMonthDate!).compareTo(DateTime.parse(a.salaryMonthDate!)));
+    //print("BBBBBBBBBBBBBBBBBB");
+    salaryMonthsList.value = await filtered;
+    //print("CCCCCCCCCCCCC");
     idSalaryMonth.value = salaryMonthID;
+    //print("DDDDDDDDDDD $salaryMonthID");
+    //print("salaryMonthsList Length ${salaryMonthsList.length}");
     // 🔥 FIND SELECTED MODEL
-    final selected = salaryMonthsList.firstWhere(
-          (e) => e.idSalaryMonth?.toString() == salaryMonthID,
-    );
 
-    // 🔥 SPLIT MONTH & YEAR
-    splitMonthYear(
-      selected.salaryMonthText,
-    );
+    final selected = salaryMonthsList.firstWhereOrNull((e) => e.idSalaryMonth?.toString() == salaryMonthID);
+    if (selected != null) {
+      //print("FFFFFFFFFFFF");
+      splitMonthYear(selected.salaryMonthText ?? '');
+    } else {
+      //print("No matching salary month found");
+    }
   }
   void splitMonthYear(String? text) {
+    //print("@@@#text@@@@ $text");
     if (text == null || !text.contains(',')) {
-      salaryMonthText.value =  '';
-      idFinancialYear.value =  '';
+      salaryMonthText.value = '';
     }
     final parts = text!.split(',');
-    salaryMonthText.value =  parts[0].trim();
-    idFinancialYear.value =  parts[1].trim();
+    //print("text $text");
+    salaryMonthText.value = "${parts[0].trim()} ${parts[1].trim()}";
   }
 
 
@@ -117,7 +114,7 @@ class EditLeavePassageController extends GetxController {
       await leavePassageRepository
           .updateLeavePassageAPI(
         leavePassageData: leavePassageData,
-        idSalaryMonth: idSalaryMonth.value,leavePassageID:leavePassageID,salaryMonthText:salaryMonthText.value ,idFinancialYear: idFinancialYear.value,
+        idSalaryMonth: idSalaryMonth.value,leavePassageID:leavePassageID,salaryMonthText:salaryMonthText.value ,idFinancialYear: leavePassageData.idFinancialYear.toString(),
         employeeID: userID,remarks: remarkController.text.trim())
           .then((result) async {
         if (result.isSuccess && result.data != null) {

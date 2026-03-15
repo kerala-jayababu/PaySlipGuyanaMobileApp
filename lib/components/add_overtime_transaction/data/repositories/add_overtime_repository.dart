@@ -25,6 +25,7 @@ class AddOvertimeRepository {
         "DurationInHours": durationInHours, // 90
         "ReasonForOvertime": reasonForOvertime,
         "IdEmployee": employeeId,
+        "AppType":"SELFPORTAL",
         "Attachment": file.path.split('/').last,
         "File": await MultipartFile.fromFile(file.path, filename: file.path.split('/').last,
         ),
@@ -35,13 +36,23 @@ class AddOvertimeRepository {
         "StartTime": startTime, // 09:00
         "EndDate": endDate, // 01-20-2020
         "EndTime": endTime, // 10:30
+        "AppType":"SELFPORTAL",
         "DurationInHours": durationInHours, // 90
         "ReasonForOvertime": reasonForOvertime,
         "IdEmployee": employeeId,
       });
     }
 
-
+    /*print("Body=> ${{
+      "StartDate": startDate, // 01-20-2020
+      "StartTime": startTime, // 09:00
+      "EndDate": endDate, // 01-20-2020
+      "EndTime": endTime, // 10:30
+      "AppType":"SELFPORTAL",
+      "DurationInHours": durationInHours, // 90
+      "ReasonForOvertime": reasonForOvertime,
+      "IdEmployee": employeeId,
+    }}");*/
     return await apiHelper.post(
       AppConstants.addOvertimeTransactionUrl,
       data: formData,

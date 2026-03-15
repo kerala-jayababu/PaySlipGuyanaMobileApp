@@ -2,19 +2,15 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:payslipguyana/components/edit_overtime_transaction/controller/edit_overtime_controller.dart';
 import 'package:payslipguyana/components/edit_overtime_transaction/data/repositories/edit_overtime_repository.dart';
 import 'package:payslipguyana/components/overtime_transaction/data/models/overtime_transaction_model.dart';
-import 'package:payslipguyana/components/widgets/base64_image.dart';
 import 'package:payslipguyana/components/widgets/textfield.dart';
 import 'package:payslipguyana/config/app_layout_styles.dart';
 import 'package:payslipguyana/config/app_text_styles.dart';
 import 'package:payslipguyana/config/palette.dart';
 import 'package:payslipguyana/routes/routes.dart';
-import 'package:payslipguyana/utils/format_date.dart';
 import 'package:payslipguyana/utils/format_minutes_hours.dart';
-import 'package:payslipguyana/utils/format_time.dart';
 
 class EditOvertimeScreen extends StatefulWidget {
   EditOvertimeScreen({required this.overtimeTransactionData, Key? key})
@@ -33,23 +29,12 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
   @override
   void initState() {
     super.initState();
-    DateTime fromDate = DateTime.parse(
-      widget.overtimeTransactionData.startDate!,
-    );
-    DateTime toDate = DateTime.parse(widget.overtimeTransactionData.endDate!);
-    editOverTimeController.selectedStartDate = fromDate;
-    editOverTimeController.selectedEndDate = toDate;
-    editOverTimeController.selectedStartDateText.value = formatDate(widget.overtimeTransactionData.startDate!,);
-    editOverTimeController.selectedEndDateText.value = formatDate(widget.overtimeTransactionData.endDate!);
-    //print("startTime ${widget.overtimeTransactionData.startTime}");
-    //print("endTime ${widget.overtimeTransactionData.endTime}");
-    editOverTimeController.selectedStartTime = parseTimeOfDay(widget.overtimeTransactionData.startTime);
-    editOverTimeController.selectedEndTime= parseTimeOfDay(widget.overtimeTransactionData.endTime!);
-    editOverTimeController.selectedStartTimeText.value = formatTimeToAmPm(widget.overtimeTransactionData.startTime!);
-    editOverTimeController.selectedEndTimeText.value =  formatTimeToAmPm(widget.overtimeTransactionData.endTime!);
-    editOverTimeController.durationText.value =widget.overtimeTransactionData.durationInHours.toString();
-    editOverTimeController.reasonController.text =widget.overtimeTransactionData.reasonForOvertime.toString();
+
+    Future.microtask(() {
+      editOverTimeController.loadData(widget.overtimeTransactionData);
+    });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +61,9 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => editOverTimeController.pickDate(true, context),
+                    onTap: () {
+      FocusScope.of(context).requestFocus(FocusNode());
+      editOverTimeController.pickDate(true, context);},
                     child: Container(
                       decoration: boxDecoration(
                         color: Colors.grey.shade100,
@@ -112,7 +99,9 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
                 SizedBox(width: 10.0),
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => editOverTimeController.pickTime(true, context),
+                    onTap: () {
+    FocusScope.of(context).requestFocus(FocusNode());
+    editOverTimeController.pickTime(true, context);},
                     child: Container(
                       decoration: boxDecoration(
                         color: Colors.grey.shade100,
@@ -157,8 +146,10 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () =>
-                        editOverTimeController.pickDate(false, context),
+                    onTap: () {
+      FocusScope.of(context).requestFocus(FocusNode());
+                        editOverTimeController.pickDate(false, context);
+                        },
                     child: Container(
                       decoration: boxDecoration(
                         color: Colors.grey.shade100,
@@ -194,8 +185,9 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
                 SizedBox(width: 10.0),
                 Expanded(
                   child: GestureDetector(
-                    onTap: () =>
-                        editOverTimeController.pickTime(false, context),
+                    onTap: () {
+    FocusScope.of(context).requestFocus(FocusNode());editOverTimeController.pickTime(false, context);},
+
                     child: Container(
                       decoration: boxDecoration(
                         color: Colors.grey.shade100,
@@ -241,16 +233,27 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      "Calculate Duration",
+                      "Calculated Duration",
                       style: AppTextStyles().textStyle14Black54,
                     ),
                   ),
                   Obx(() {
-                    return Text(
-                      formatDecimalHours(editOverTimeController.durationText.value),
-                      style: AppTextStyles().textStyle14BlackBold,
-                    );
-                  }),
+                    final duration = editOverTimeController.durationText.value;
+
+                    try {
+                      final parsed = double.parse(duration);
+
+                      return Text(
+                        formatDecimalHours(parsed.toString()),
+                        style: AppTextStyles().textStyle14BlackBold,
+                      );
+                    } catch (e) {
+                      return Text(
+                        duration,
+                        style: AppTextStyles().textStyle14BlackBold,
+                      );
+                    }
+                  })
                 ],
               ),
             ),
@@ -265,6 +268,7 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
 
               return GestureDetector(
                 onTap: () {
+FocusScope.of(context).requestFocus(FocusNode());
                   editOverTimeController.pickFile(
                     context,
                     fileType: FileType.custom,
@@ -332,7 +336,9 @@ class _EditOvertimeScreenState extends State<EditOvertimeScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 GestureDetector(
-                  onTap: () => context.go("/$routeDashboard/$routeOvertimeTransaction"),
+                  onTap: (){
+      FocusScope.of(context).requestFocus(FocusNode());
+      context.go("/$routeDashboard/$routeOvertimeTransaction");},
                   child: Container(
                     decoration: boxDecorationBorder(
                       radius: 8.0,

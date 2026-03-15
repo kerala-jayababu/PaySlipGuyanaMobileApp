@@ -190,7 +190,7 @@ class _PaySlipDetailScreenState extends State<PaySlipDetailScreenView> {
             child: Row(
               children: [
                 Expanded(
-                  child: Text("Total", style: AppTextStyles().textStyle12Black),
+                  child: Text("Total Earnings", style: AppTextStyles().textStyle12Black),
                 ),
                 Text(formatAmount(totalEarnings), style: AppTextStyles().textStyle12Black),
               ],
@@ -207,6 +207,7 @@ class _PaySlipDetailScreenState extends State<PaySlipDetailScreenView> {
       child: Row(
         children: [
           Expanded(child: Text(title, style: AppTextStyles().textStyle12Black)),
+          SizedBox(width: 5.0),
           Text(formatAmount(amount), style: AppTextStyles().textStyle12Black),
         ],
       ),
@@ -275,7 +276,7 @@ class _PaySlipDetailScreenState extends State<PaySlipDetailScreenView> {
             child: Row(
               children: [
                 Expanded(
-                  child: Text("Total", style: AppTextStyles().textStyle12Black),
+                  child: Text("Total Deductions", style: AppTextStyles().textStyle12Black),
                 ),
                 Text(formatAmount(totalDeduction), style: AppTextStyles().textStyle12Black),
               ],
@@ -309,11 +310,12 @@ class _PaySlipDetailScreenState extends State<PaySlipDetailScreenView> {
               Icon(Icons.wallet, color: Colors.blue, size: 50.0),
               SizedBox(width: 15.0),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Text("Net Pay", style: AppTextStyles().textStyle12Black),
+                    Text("Net Pay:", style: AppTextStyles().textStyle12Black),
+                    SizedBox(width: 5.0),
                     Text(
                       "G\$ ${formatAmount(totalAmount)}",
                       style: AppTextStyles().textStyle14BlackBold,

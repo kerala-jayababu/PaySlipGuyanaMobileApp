@@ -146,6 +146,7 @@ class _NotificationScreenViewState extends State<NotificationScreenView> {
                         style: AppTextStyles().textStyle13Black,
                       ),
                       onTap: () {
+FocusScope.of(context).requestFocus(FocusNode());
                         notificationController.markAsRead(item);
                         // Navigate using item.notificationLink if needed
                       },

@@ -46,7 +46,10 @@ class _LeavePassageScreenState extends State<LeavePassageScreen> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             SizedBox(height: 20.0),
-            Row(
+    Obx(() {
+    return leavePassageController.passageList.isNotEmpty?
+    SizedBox():
+    Row(
               children: [
                 GestureDetector(
                   onTap: () {
@@ -75,7 +78,7 @@ class _LeavePassageScreenState extends State<LeavePassageScreen> {
                   ),
                 ),
               ],
-            ),
+            );}),
             SizedBox(height: 20.0),
             Obx(() {
               if (leavePassageController.isPassageLoading .value) {
@@ -108,7 +111,7 @@ class _LeavePassageScreenState extends State<LeavePassageScreen> {
                       color: Colors.white,
                       radius: 10.0,
                     ),
-                    padding: EdgeInsets.only(left: 15.0, bottom: 5.0, top: 5.0),
+                    padding:  record.approvalStatus=="APPROVED"?EdgeInsets.all(15.0):EdgeInsets.only(left: 15.0, bottom: 5.0, top: 5.0),
                     margin: EdgeInsets.only(bottom: 10.0),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -148,6 +151,7 @@ class _LeavePassageScreenState extends State<LeavePassageScreen> {
                             style: AppTextStyles().textStyle12Green,
                           ),
                         ),
+                        record.approvalStatus!="APPROVED"?
                         IconButton(
                           onPressed: () {
                             context.go( "/$routeDashboard/$routeLeavePassage/$routeEditLeavePassage?leavePassageID=${record.idLeavePassage.toString()}&idSalaryMonth=${record.idSalaryMonth.toString()}", extra: record);
@@ -157,7 +161,7 @@ class _LeavePassageScreenState extends State<LeavePassageScreen> {
                             color: Colors.black,
                             size: 20.0,
                           ),
-                        ),
+                        ):SizedBox(),
                       ],
                     ),
                   );

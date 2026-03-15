@@ -70,6 +70,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ? base64ImageWidget(
                         base64: splashController.base64Image.value,
                         height: 200.0,
+                  fit: BoxFit.contain
                       )
                     : SizedBox(),
                 SizedBox(height: 20.0),

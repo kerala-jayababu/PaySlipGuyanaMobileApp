@@ -333,7 +333,6 @@ class LeaveController extends GetxController {
   }
 
   Future<void> fetchEmployeeLeaveList(String idYear) async {
-    //print("@@#@ idYear $idYear");
     try {
       final userID = await SharedPrefManager.shared.getUserID();
       isLoading(true);
@@ -343,23 +342,18 @@ class LeaveController extends GetxController {
         idYear,
       );
 
+      print("@@@@result.isSuccess@@@@ ${result.isSuccess}");
+
       if (result.isSuccess && result.data?.data != null) {
         employeeLeave.value = result.data!.data;
 
-        // 🔥 Extract leave types
         leaveTypeList.value = result.data!.data!.details ?? [];
       } else {
         employeeLeave.value = null;
         leaveTypeList.clear();
       }
-      //print("@@@@leaveTypeList@@@@ ${leaveTypeList.length}");
-    } catch (e) {
-      /* Get.snackbar(
-        "Error",
-        e.toString(),
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );*/
+
+      print("@@@@leaveTypeList@@@@ ${leaveTypeList.length}");
     } finally {
       isLoading(false);
     }

@@ -14,35 +14,38 @@ class EditOvertimeScreenView extends StatelessWidget {
   OvertimeTransactionData overtimeTransactionData;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors().bgWhiteColor,
-      extendBodyBehindAppBar: true,
-      appBar: CommonAppBar.gradient(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Text(
-              AppStrings.overtimeTransaction,
-              style: AppTextStyles().textStyle14WhiteBold,
-            ),
-            Text(
-              AppStrings.overtimeTransaction3,
-              style: AppTextStyles().textStyle10White,
-            ),
-          ],
+    return GestureDetector(
+      onTap: ()=>        FocusScope.of(context).requestFocus(FocusNode()),
+      child: Scaffold(
+        backgroundColor: AppColors().bgWhiteColor,
+        extendBodyBehindAppBar: true,
+        appBar: CommonAppBar.gradient(
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.overtimeTransaction,
+                style: AppTextStyles().textStyle14WhiteBold,
+              ),
+              Text(
+                AppStrings.overtimeTransaction3,
+                style: AppTextStyles().textStyle10White,
+              ),
+            ],
+          ),
+          actions: [],
+          centerTitle: false,
+          showBack: false,
+          leading: IconButton(
+            onPressed: () {
+                context.go("/$routeDashboard/$routeOvertimeTransaction");
+            },
+            icon: Icon(Icons.arrow_back, size: 20.0, color: Colors.white),
+          ),
         ),
-        actions: [],
-        centerTitle: false,
-        showBack: false,
-        leading: IconButton(
-          onPressed: () {
-              context.go("/$routeDashboard/$routeOvertimeTransaction");
-          },
-          icon: Icon(Icons.arrow_back, size: 20.0, color: Colors.white),
-        ),
+        body: EditOvertimeScreen(overtimeTransactionData: overtimeTransactionData),
       ),
-      body: EditOvertimeScreen(overtimeTransactionData: overtimeTransactionData),
     );
   }
 }

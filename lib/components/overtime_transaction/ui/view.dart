@@ -39,12 +39,13 @@ class _OTPViewState extends State<OvertimeTransactionScreenView> {
     super.initState();
     overtimeTransactionController.clearData();
     overtimeTransactionController.getTodayDate();
+    overtimeTransactionController.fetchOvertimeTransaction(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final double topPadding = MediaQuery.of(context).padding.top;
-    overtimeTransactionController.fetchOvertimeTransaction(context);
+
     return Padding(
       padding: EdgeInsets.only(top: topPadding),
       //child: SingleChildScrollView(
@@ -181,7 +182,8 @@ class _OTPViewState extends State<OvertimeTransactionScreenView> {
                                     style: AppTextStyles().textStyle12Black54,
                                   ),
                                   Text(
-                                    formatDecimalHours(record.durationInHours),
+                                      record.durationText!,
+                                   // formatDecimalHours(record.durationInHours),
                                     style: AppTextStyles().textStyle12BlackBold,
                                   ),
                                   /*Text(
@@ -302,6 +304,7 @@ class _OTPViewState extends State<OvertimeTransactionScreenView> {
       padding: EdgeInsets.only(left: 15.0, right: 15.0, top: 5.0),
       child: InkWell(
         onTap: () {
+FocusScope.of(context).requestFocus(FocusNode());
           overtimeTransactionController.pickFromDate(context).then((val) {
             overtimeTransactionController.fetchOvertimeTransaction(context);
           });

@@ -61,13 +61,13 @@ class _OTPViewState extends State<LeaveReportScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Obx(() {
+               /* Obx(() {
                   return profileWidget(
                     leaveReportController.userName.value,
                     leaveReportController.userRole.value,
                     leaveReportController.userImage.value,
                   );
-                }),
+                }),*/
                 Container(
                   padding: EdgeInsets.all(15.0),
                   color: AppColors().bgGrayColor,child: Column(
@@ -149,7 +149,7 @@ class _OTPViewState extends State<LeaveReportScreen> {
         children: [
           Text(
             record.leaveTypeName!,
-            style: AppTextStyles().textStyle14BlackBold,
+            style: AppTextStyles().textStyle12BlackBold,
           ),
           Text(
             "Allocated:${record.totalAllocated!} | Taken:${record.totalTaken!}",
@@ -198,7 +198,7 @@ class _OTPViewState extends State<LeaveReportScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
-                "Welcome back,\n$name",
+                name,
                 style: AppTextStyles().textStyle14BlackBold,
               ),
               Text(role, style: AppTextStyles().textStyle12Black),
@@ -253,134 +253,140 @@ class _OTPViewState extends State<LeaveReportScreen> {
 
             return ListView.builder(
               shrinkWrap: true,
-              padding: EdgeInsets.only(left: 15.0, right: 15.0),
+              padding: EdgeInsets.zero,
               physics: const ScrollPhysics(),
               itemCount: records.length,
               itemBuilder: (context, index) {
                 final record = records[index];
                 return Column(
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Row(children: [
+                    Padding(
+                      padding: EdgeInsets.only(left: 15.0, right: 15.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Row(children: [
+                                  Text(
+                                    record.leaveTypeName!,
+                                    style: AppTextStyles().textStyle12BlackBold,
+                                  ),
+                                  record.approvalStatus=="SUBMITTED"?
+                                  IconButton(
+                                    padding: EdgeInsets.zero,
+                                    icon:Icon(Icons.edit,size: 18.0,color: Colors.blue),
+                                    onPressed: (){
+                                      context.go("/$routeDashboard/$routeLeaveReport/$routeUpdateLeave", extra: record);
+                                    },
+                                  ): SizedBox(),
+                                ],),
                                 Text(
-                                  record.leaveTypeName!,
-                                  style: AppTextStyles().textStyle12BlackBold,
+                                  isSameDate(
+                                        formatDateString(record.fromDate!),
+                                        formatDateString(record.toDate!),
+                                      )
+                                      ? formatDateString(record.fromDate!)
+                                      : "${formatDateString(record.fromDate!)} to ${formatDateString(record.toDate!)} (${formatLeaveDaysWithText(record.totalLeaveDays)})",
+                                  style: AppTextStyles().textStyle12Black,
                                 ),
-                                record.approvalStatus=="SUBMITTED"?
-                                IconButton(
-                                  padding: EdgeInsets.zero,
-                                  icon:Icon(Icons.edit,size: 18.0,color: Colors.blue),
-                                  onPressed: (){
-                                    context.go("/$routeDashboard/$routeLeaveReport/$routeUpdateLeave", extra: record);
-                                  },
-                                ): SizedBox(),
-                              ],),
-                              Text(
-                                isSameDate(
-                                      formatDateString(record.fromDate!),
-                                      formatDateString(record.toDate!),
-                                    )
-                                    ? formatDateString(record.fromDate!)
-                                    : "${formatDateString(record.fromDate!)} to ${formatDateString(record.toDate!)} (${formatLeaveDaysWithText(record.totalLeaveDays)})",
-                                style: AppTextStyles().textStyle12Black,
+                                SizedBox(height: 5.0),
+                                Text(
+                                  record.reason!,
+                                  style: AppTextStyles().textStyle12Black,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            children: [
+                              record.approvalStatus!.isEmpty
+                                  ? SizedBox(): Container(
+                                width: 80.0,
+                                padding: EdgeInsets.all( 5.0,
+                                ),
+                                margin: EdgeInsets.only(top: 15.0),
+                                decoration: BoxDecoration(
+                                  color: getStatusColor(record.approvalStatus!).withOpacity(0.15),
+                                  borderRadius: BorderRadius.circular(5.0),
+                                ),
+                                child: Text(
+                                  capitalizeFirst(record.approvalStatus!),
+                                  textAlign: TextAlign.center,
+                                  style:GoogleFonts.poppins(
+                                    color: getStatusColor(record.approvalStatus!),
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 10.0,
+                                  ),
+                                ),
                               ),
-                              SizedBox(height: 5.0),
-                              Text(
-                                record.reason!,
-                                style: AppTextStyles().textStyle12Black,
-                              ),
+                              SizedBox(height: 10.0),
+                            //  isFutureDate(DateTime.parse(record.fromDate!))?
+                              Obx(() {
+                                      return leaveReportController
+                                                      .cancelSelectIndex ==
+                                                  index &&
+                                              leaveReportController
+                                                  .isCancelLoading
+                                                  .value
+                                          ? SizedBox(
+                                              width: 20.0,
+                                              height: 20.0,
+                                              child: CircularProgressIndicator(
+                                                color: Colors.blue,
+                                              ),
+                                            )
+                                          :  record.approvalStatus!.trim()=="CANCELLED" || record.approvalStatus=="REJECTED"?
+                                          SizedBox():
+                                      record.approvalStatus!.trim()=="APPROVED" && isCheckPastDate(record.fromDate!)?
+                                      SizedBox():
+                                      record.approvalStatus!.trim()=="SUBMITTED" || (record.approvalStatus=="L1_APPROVED" && isCurrentOrFutureDate(record.fromDate!))?
+                                      GestureDetector(
+                                              onTap: () {
+                      FocusScope.of(context).requestFocus(FocusNode());
+                                               /* print(
+                                                  "LeaveApplication ${record.idLeaveApplication.toString()}",
+                                                );*/
+                                                leaveReportController.setCancelSelectIndex(index);
+                                                leaveReportController.showReasonDialog(record.idLeaveApplication.toString(), buildContext,);
+                                              },
+                                              child: Container(
+                                                width: 80.0,
+                                                decoration: BoxDecoration(
+                                                  gradient: LinearGradient(
+                                                    colors: [
+                                                      Colors.blue,
+                                                      Colors.blue.shade200,
+                                                    ],
+                                                    begin: Alignment.topLeft,
+                                                    end: Alignment.bottomRight,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5.0),
+                                                ),
+                                                margin: EdgeInsets.zero,
+                                                padding: EdgeInsets.all( 5.0,
+                                                ),
+                                                child: Text(
+                                                  "Cancel",
+                                                  textAlign: TextAlign.center,
+                                                  style: AppTextStyles()
+                                                      .textStyle10WhiteBold,
+                                                ),
+                                              ),
+                                            ):SizedBox();
+                                    })
+
                             ],
                           ),
-                        ),
-                        Column(
-                          children: [
-                            record.approvalStatus!.isEmpty
-                                ? SizedBox(): Container(
-                              width: 80.0,
-                              padding: EdgeInsets.all( 5.0,
-                              ),
-                              margin: EdgeInsets.only(top: 15.0),
-                              decoration: BoxDecoration(
-                                color: getStatusColor(record.approvalStatus!).withOpacity(0.15),
-                                borderRadius: BorderRadius.circular(5.0),
-                              ),
-                              child: Text(
-                                capitalizeFirst(record.approvalStatus!),
-                                textAlign: TextAlign.center,
-                                style:GoogleFonts.poppins(
-                                  color: getStatusColor(record.approvalStatus!),
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 10.0,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 10.0),
-                          //  isFutureDate(DateTime.parse(record.fromDate!))?
-                            Obx(() {
-                                    return leaveReportController
-                                                    .cancelSelectIndex ==
-                                                index &&
-                                            leaveReportController
-                                                .isCancelLoading
-                                                .value
-                                        ? SizedBox(
-                                            width: 20.0,
-                                            height: 20.0,
-                                            child: CircularProgressIndicator(
-                                              color: Colors.blue,
-                                            ),
-                                          )
-                                        :  record.approvalStatus!.trim()=="CANCELLED" || record.approvalStatus=="REJECTED"?
-                                        SizedBox():
-                                    record.approvalStatus!.trim()=="APPROVED" && isCheckPastDate(record.fromDate!)?
-                                    SizedBox():
-                                    record.approvalStatus!.trim()=="SUBMITTED" || (record.approvalStatus=="L1_APPROVED" && isCurrentOrFutureDate(record.fromDate!))?
-                                    GestureDetector(
-                                            onTap: () {
-                                             /* print(
-                                                "LeaveApplication ${record.idLeaveApplication.toString()}",
-                                              );*/
-                                              leaveReportController.setCancelSelectIndex(index);
-                                              leaveReportController.showReasonDialog(record.idLeaveApplication.toString(), buildContext,);
-                                            },
-                                            child: Container(
-                                              width: 80.0,
-                                              decoration: BoxDecoration(
-                                                gradient: LinearGradient(
-                                                  colors: [
-                                                    Colors.blue,
-                                                    Colors.blue.shade200,
-                                                  ],
-                                                  begin: Alignment.topLeft,
-                                                  end: Alignment.bottomRight,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(5.0),
-                                              ),
-                                              margin: EdgeInsets.zero,
-                                              padding: EdgeInsets.all( 5.0,
-                                              ),
-                                              child: Text(
-                                                "Cancel",
-                                                textAlign: TextAlign.center,
-                                                style: AppTextStyles()
-                                                    .textStyle10WhiteBold,
-                                              ),
-                                            ),
-                                          ):SizedBox();
-                                  })
-
-                          ],
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     SizedBox(height: 10.0),
                     Divider(height: 1, color: Colors.black12),

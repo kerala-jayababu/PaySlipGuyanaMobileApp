@@ -11,7 +11,7 @@ class EditOvertimeRepository {
     required String startTime,
     required String endDate,
     required String endTime,
-    required int durationInHours,
+    required double durationInHours,
     required String reasonForOvertime,
     required String employeeId,
     required File? file,
@@ -27,7 +27,7 @@ class EditOvertimeRepository {
         "DurationInHours": durationInHours, // 90
         "ReasonForOvertime": reasonForOvertime,
         "IdEmployee": employeeId,
-        "Attachment": file!.path.split('/').last,
+        "Attachment": file.path.split('/').last,
         "File": await MultipartFile.fromFile(file.path, filename: file.path.split('/').last,
         ),
       });
@@ -37,14 +37,24 @@ class EditOvertimeRepository {
         "StartDate": startDate, // 01-20-2020
         "StartTime": startTime, // 09:00
         "EndDate": endDate, // 01-20-2020
+        "AppType":"SELFPORTAL",
         "EndTime": endTime, // 10:30
         "DurationInHours": durationInHours, // 90
         "ReasonForOvertime": reasonForOvertime,
         "IdEmployee": employeeId,
       });
     }
-
-
+   /* print("Body=> ${{
+      "IdOvertimeTransaction":IdOvertimeTransaction,
+      "StartDate": startDate, // 01-20-2020
+      "StartTime": startTime, // 09:00
+      "EndDate": endDate, // 01-20-2020
+      "AppType":"SELFPORTAL",
+      "EndTime": endTime, // 10:30
+      "DurationInHours": durationInHours, // 90
+      "ReasonForOvertime": reasonForOvertime,
+      "IdEmployee": employeeId,
+    }}");*/
     return await apiHelper.post(
       AppConstants.updateOvertimeTransactionUrl,
       data: formData,

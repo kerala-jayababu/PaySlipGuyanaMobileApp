@@ -24,10 +24,10 @@ class AddLeavePassageScreenView extends StatelessWidget {
               AppStrings.addLeavePassage,
               style: AppTextStyles().textStyle14WhiteBold,
             ),
-            Text(
+           /* Text(
               AppStrings.addMissingDetail2,
               style: AppTextStyles().textStyle10White,
-            ),
+            ),*/
           ],
         ),
         actions: [],

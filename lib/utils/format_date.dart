@@ -91,7 +91,7 @@ String formatTimeOfDay(TimeOfDay? time) {
 
   return "$hour:$minute:00";
 }
-TimeOfDay convertStringToTimeOfDay(String time) {
+/*TimeOfDay convertStringToTimeOfDay(String time) {
   try {
     final format = DateFormat("hh:mm a");
     final dateTime = format.parse(time);
@@ -102,6 +102,20 @@ TimeOfDay convertStringToTimeOfDay(String time) {
     );
   } catch (e) {
     return TimeOfDay.now(); // or handle differently
+  }
+}*/
+TimeOfDay convertUtcToTimeOfDay(String utcTime) {
+  //print("utcTime $utcTime");
+  try {
+    final localDateTime = DateTime.parse("${utcTime}Z");//.toLocal();
+    //print("localDate.hour ${localDateTime.hour}");
+    return TimeOfDay(
+      hour: localDateTime.hour,
+      minute: localDateTime.minute,
+    );
+
+  } catch (e) {
+    return TimeOfDay.now();
   }
 }
 
@@ -117,16 +131,17 @@ String convertToIsoUtc(String entryDate, String entryTime) {
     final localDateTime = inputFormat.parse(combined);
 
     // Convert to UTC
-    final utcDateTime = localDateTime.toUtc();
+   // final utcDateTime = localDateTime.toUtc();
 
     // Return ISO 8601 string
-    return utcDateTime.toIso8601String();
+    return localDateTime.toIso8601String();
   } catch (e) {
     //print("###Exception#### $e");
     return "";
   }
 }
 String convertUtcToLocalTime(String utcString) {
-  final localDateTime = DateTime.parse("${utcString}Z").toLocal();
+  //final localDateTime = DateTime.parse("${utcString}Z").toLocal();
+  final localDateTime = DateTime.parse(utcString);
   return DateFormat('hh:mm a').format(localDateTime);
 }
